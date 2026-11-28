@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handebol: regras, defesa e táticas</title>
+<style>
+:root{
+  --bg:#0d1b2a;--panel:#14273d;--panel2:#1b3350;--txt:#eef3f8;--mut:#9fb3c8;
+  --azul:#2f80ed;--verm:#e5484d;--ama:#f6d24a;--verde:#30a46c;--lar:#f2994a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+header{padding:22px 20px 14px;text-align:center;background:linear-gradient(135deg,#1b4f8a,#0d1b2a)}
+header h1{font-size:clamp(1.5rem,4vw,2.3rem);letter-spacing:.5px}
+header p{color:var(--mut);margin-top:4px}
+nav{position:sticky;top:0;z-index:10;background:#0b1624ee;backdrop-filter:blur(6px);display:flex;gap:6px;overflow-x:auto;padding:10px;border-bottom:1px solid #22384f}
+nav button{flex:0 0 auto;background:var(--panel2);color:var(--txt);border:1px solid #2a4a6b;border-radius:20px;padding:7px 14px;font-size:.9rem;cursor:pointer;transition:.2s}
+nav button:hover{background:#25486e}
+nav button.on{background:var(--azul);border-color:var(--azul)}
+main{max-width:1100px;margin:0 auto;padding:20px 14px 60px}
+section{display:none;animation:entra .5s ease}
+section.on{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h2{font-size:1.6rem;margin-bottom:6px}
+h3{font-size:1.15rem;margin:18px 0 8px;color:var(--ama)}
+.sub{color:var(--mut);margin-bottom:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--panel);border:1px solid #22384f;border-radius:14px;padding:16px}
+.card b.big{font-size:2rem;display:block;color:var(--ama)}
+.two{display:grid;gap:18px;grid-template-columns:1.4fr 1fr;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+ul.lista{list-style:none}
+ul.lista li{padding:7px 0 7px 30px;position:relative;border-bottom:1px dashed #22384f}
+ul.lista li::before{content:"●";position:absolute;left:8px;color:var(--azul)}
+ul.ok li::before{content:"✓";color:var(--verde);font-weight:bold}
+ul.no li::before{content:"✗";color:var(--verm);font-weight:bold}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #22384f}
+th{background:var(--panel2);color:var(--ama)}
+tr{transition:background .2s}
+tbody tr:hover{background:#1e3a5a}
+.stage{background:var(--panel);border:1px solid #22384f;border-radius:14px;padding:10px}
+.stage svg{width:100%;height:auto;display:block}
+.cap{min-height:52px;margin-top:8px;padding:10px 12px;background:#0b1624;border-radius:10px;font-weight:600;display:flex;align-items:center;gap:10px}
+.cap .n{background:var(--azul);border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;flex:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btns button{background:var(--panel2);color:var(--txt);border:1px solid #2a4a6b;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.92rem}
+.btns button.on{background:var(--lar);border-color:var(--lar);color:#111;font-weight:700}
+.btns button:hover{filter:brightness(1.2)}
+.legenda{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--mut);margin-top:6px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:5px}
+
+/* SVG */
+.pl{transition-property:transform;transition-timing-function:ease-in-out}
+.pl .body{transition:transform .35s;transform-box:fill-box;transform-origin:center}
+.pl.jump .body{transform:scale(1.45)}
+.pl text{font-size:6.5px;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pl.azul circle.c{fill:#2f80ed;stroke:#fff;stroke-width:1.2}
+.pl.verm circle.c{fill:#e5484d;stroke:#fff;stroke-width:1.2}
+.pl.gk circle.c{fill:#30a46c;stroke:#fff;stroke-width:1.2}
+.pl.hl circle.c{stroke:#f6d24a;stroke-width:2.5}
+.ball{transition-property:transform;transition-timing-function:ease-in-out}
+.ball circle{fill:#f2994a;stroke:#5a2d00;stroke-width:.8}
+.flash{font-size:30px;font-weight:900;text-anchor:middle;opacity:0;transition:opacity .25s}
+.flash.show{opacity:1}
+.dim{font-size:7px;fill:#fff;font-weight:700;text-anchor:middle}
+.draw{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.zona{opacity:0;transition:opacity .4s}
+.zona.show{opacity:1}
+
+/* mini animações */
+.mini{height:110px;display:flex;align-items:center;justify-content:center;position:relative;background:#0b1624;border-radius:10px;margin-bottom:10px;overflow:hidden}
+.ring{width:86px;height:86px}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:#22384f}
+.ring .fg{stroke:var(--ama);stroke-dasharray:226;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;animation:ring 3s linear infinite}
+@keyframes ring{from{stroke-dashoffset:0}to{stroke-dashoffset:226}}
+.ringnum{position:absolute;font-size:1.8rem;font-weight:800}
+.pe{font-size:1.6rem;opacity:0;animation:pe 3.6s infinite}
+.pe:nth-child(1){animation-delay:0s}.pe:nth-child(2){animation-delay:.6s}.pe:nth-child(3){animation-delay:1.2s}
+.pe span{display:block;font-size:.75rem;text-align:center;color:var(--ama)}
+@keyframes pe{0%{opacity:0;transform:translateY(8px)}10%,70%{opacity:1;transform:none}85%,100%{opacity:0}}
+.quica{width:28px;height:28px;border-radius:50%;background:var(--lar);border:2px solid #5a2d00;animation:quica .7s cubic-bezier(.5,0,.5,1) infinite alternate}
+@keyframes quica{from{transform:translateY(-32px)}to{transform:translateY(30px) scaleY(.85)}}
+.chao{position:absolute;bottom:18px;left:20%;right:20%;height:3px;background:#3d5a78}
+.xbig{position:absolute;font-size:3.4rem;color:var(--verm);font-weight:900;animation:pisca 1.4s infinite}
+@keyframes pisca{0%,40%{opacity:0;transform:scale(.6)}60%,100%{opacity:.9;transform:scale(1)}}
+
+/* cartões */
+.cartao{width:54px;height:76px;border-radius:6px;margin:0 auto;box-shadow:0 6px 14px #0008;animation:levanta 2.4s ease-in-out infinite}
+@keyframes levanta{0%,100%{transform:translateY(22px) rotate(-12deg)}40%,70%{transform:translateY(-6px) rotate(6deg)}}
+.c-ama{background:var(--ama)}.c-verm{background:var(--verm)}.c-azul{background:var(--azul)}
+.relogio{font-size:2.2rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ama)}
+
+/* quiz */
+.q{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--panel);border:1px solid #22384f;border-radius:10px;margin-bottom:8px;transition:.3s}
+.q .op button{border:none;border-radius:8px;padding:7px 12px;margin-left:6px;cursor:pointer;font-weight:700}
+.q .op .sim{background:#1f5f43;color:#fff}.q .op .nao{background:#7a2326;color:#fff}
+.q.certo{border-color:var(--verde);background:#123628}
+.q.errado{border-color:var(--verm);background:#3a1416}
+.q .fb{font-size:.85rem;color:var(--mut);display:block}
+#placar{font-weight:800;color:var(--ama)}
+
+/* placar do jogo */
+.cronos{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.cronos .box{background:#0b1624;border-radius:10px;padding:10px 18px;text-align:center}
+.cronos .box small{display:block;color:var(--mut)}
+.ref{position:absolute;right:14px;top:14px;background:#0b1624cc;border:2px solid var(--ama);border-radius:10px;padding:6px 10px;font-weight:800;opacity:0;transition:.3s}
+.ref.show{opacity:1}
+.cont{position:absolute;left:14px;top:14px;background:#0b1624cc;border-radius:10px;padding:6px 12px;font-weight:800;font-size:1.1rem}
+.rel{position:relative}
+.nav2{display:flex;justify-content:space-between;margin-top:26px}
+.nav2 button{background:var(--azul);color:#fff;border:none;border-radius:10px;padding:10px 18px;cursor:pointer;font-weight:700}
+.nav2 button:disabled{opacity:.3;cursor:default}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:20px}
+
+.pg-ctrl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 12px}
+.pg-ctrl button{background:#f2994a;color:#111;border:none;border-radius:30px;padding:8px 18px;font-weight:800;cursor:pointer}
+.pg-ctrl label{font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:8px}
+.pg-hero{background:#e4e4e4;border:6px solid #fff;border-radius:6px;margin-bottom:14px;color:#111}
+.pg-hero svg{width:100%;height:auto;display:block}
+.pg-hero .pg-rot{text-align:center;font-weight:800;padding:0 0 12px;text-transform:uppercase;letter-spacing:1px}
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;background:#fff;padding:6px;border-radius:6px}
+.pg-tile{background:#e4e4e4;color:#111;display:flex;flex-direction:column;align-items:center;padding-bottom:10px}
+.pg-tile svg{width:100%;height:auto;display:block}
+.pg-tile b{font-size:.9rem;text-transform:uppercase;letter-spacing:.5px;text-align:center}
+.pg-tile small{color:#555;font-size:.8rem;text-align:center;padding:0 8px}
+.pg-fig path{fill:none;stroke:#111;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.pg-fig circle{fill:#111}
+.pg-bola{fill:#f2994a;stroke:#111;stroke-width:1.6}
+.pg-chao{stroke:#bdbdbd;stroke-width:2}
+.pg-txt{font-weight:900;font-size:34px;fill:#f2994a;stroke:#111;stroke-width:1.5;text-anchor:middle;paint-order:stroke}
+.pg-tile .ok{color:#1b7a4a}.pg-tile .no{color:#c62828}
+.pg-vel{stroke:#9a9a9a;stroke-width:3;stroke-linecap:round;animation:pgvel .6s linear infinite}
+@keyframes pgvel{from{transform:translateX(0);opacity:1}to{transform:translateX(-30px);opacity:0}}
+
+.pt-plano{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:18px}
+.pt-plano .card{border-top:5px solid var(--c)}
+.pt-plano .letra{display:block;font-size:2.4rem;font-weight:900;color:var(--c);line-height:1}
+.pt-treino{display:flex;height:54px;border-radius:10px;overflow:hidden;margin:8px 0 4px}
+.pt-treino div{display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;color:#111;text-align:center;padding:2px;animation:cresce 1s ease both}
+@keyframes cresce{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.pt-linha{position:relative;height:14px;background:#22384f;border-radius:7px;margin:14px 0 10px}
+.pt-linha .mk{position:absolute;top:-6px;width:26px;height:26px;border-radius:50%;background:var(--ama);border:3px solid #111;animation:anda 12s linear infinite}
+@keyframes anda{from{left:0}to{left:calc(100% - 26px)}}
+.pt-fase{transition:.3s}
+.pt-fase.ativa{outline:3px solid var(--ama);transform:translateY(-3px)}
+.pt-aviso{background:#3a2a10;border-left:5px solid var(--ama);padding:10px 14px;border-radius:8px;margin:10px 0}
+
+#tabPJ tbody tr{cursor:pointer}
+#tabPJ tbody tr.on{background:#2f80ed33;box-shadow:inset 5px 0 0 var(--lar)}
+.pj-dur .card{display:flex;align-items:center;gap:12px;transition:.4s}
+.pj-dur .card.on{background:#1e3a5a;border-color:var(--ama);transform:scale(1.03)}
+.pj-ic{font-size:1.9rem;min-width:48px;text-align:center;font-weight:900;color:var(--ama);display:inline-block}
+.pj-dur .card.on .pj-ic{animation:pjpula .6s ease 2}
+@keyframes pjpula{50%{transform:scale(1.35) rotate(-8deg)}}
+.pj-tl{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative;padding-top:26px}
+.pj-tl::before{content:"";position:absolute;top:12px;left:4%;right:4%;height:4px;background:#22384f;border-radius:2px}
+.pj-st{background:var(--panel);border:1px solid #22384f;border-radius:12px;padding:26px 10px 12px;text-align:center;position:relative;cursor:pointer;transition:.35s;font-size:.9rem}
+.pj-st b{display:block;color:var(--ama);margin-bottom:3px}
+.pj-st span{position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:var(--panel2);border:3px solid #2a4a6b;display:flex;align-items:center;justify-content:center;font-weight:800;transition:.35s}
+.pj-st.on{border-color:var(--lar);transform:translateY(-4px);background:#1e3a5a}
+.pj-st.on span{background:var(--lar);border-color:#fff;color:#111}
+@media(max-width:720px){.pj-tl{grid-template-columns:1fr 1fr}.pj-tl::before{display:none}}
+.qt-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.qt-wrap{grid-template-columns:1fr}}
+.qt-ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.qt-ctrl label{font-size:.9rem;color:var(--mut);display:flex;gap:6px;align-items:center}
+.qt-ctrl select{background:var(--panel2);color:var(--txt);border:1px solid #2a4a6b;border-radius:8px;padding:6px}
+.qt-btn{background:var(--panel2);color:var(--txt);border:1px solid #2a4a6b;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:.95rem}
+.qt-go{background:var(--verde);border-color:var(--verde)}
+.qt-planos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.qt-planos button{display:flex;align-items:center;gap:8px;text-align:left;background:var(--panel);color:var(--txt);border:1px solid #22384f;border-radius:10px;padding:7px 9px;cursor:pointer;font-size:.82rem;line-height:1.2}
+.qt-planos button b{font-size:1.3rem;color:var(--ama);min-width:20px}
+.qt-planos button.on{background:#3a3210;border-color:var(--ama)}
+.qt-info-l{font-size:2.6rem;font-weight:900;color:var(--ama);line-height:1;float:left;margin-right:12px}
+.qt-elenco{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.qt-at{background:var(--panel);border:2px solid #22384f;border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer;transition:.25s;position:relative}
+.qt-at img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--azul);display:block;margin:0 auto 6px}
+.qt-at .n{position:absolute;top:8px;left:calc(50% + 18px);background:var(--ama);color:#111;font-weight:900;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.qt-at b{display:block;font-size:.85rem}
+.qt-at small{color:var(--mut)}
+.qt-at.gk img{border-color:#30a46c}
+.qt-at.sel{border-color:var(--ama);background:#3a3210;transform:translateY(-4px)}
+.qt-at.troca{animation:qtTroca .8s ease}
+@keyframes qtTroca{0%{transform:scale(.6) rotate(-10deg);opacity:0}100%{transform:none;opacity:1}}
+.qt-h4{margin:12px 0 8px;color:var(--mut);font-size:.9rem;text-transform:uppercase;letter-spacing:1px}
+.qt-troca-msg{background:#0b1624;border-radius:10px;padding:10px 14px;margin-bottom:6px;transition:.3s}
+.qt-troca-msg.ok{background:#123628;color:#9fe3bf}
+.av-jogos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px}
+.av-jogo{background:var(--panel);border:2px solid #22384f;border-radius:12px;padding:10px 12px;cursor:pointer;transition:.2s}
+.av-jogo small{color:var(--mut);display:block}
+.av-jogo b{display:block;margin-top:4px}
+.av-jogo .pl{float:right;font-weight:900;color:var(--ama)}
+.av-jogo.on{border-color:var(--verm);background:#2a1418}
+.av-placar{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;background:linear-gradient(135deg,#14273d,#0b1624);border:1px solid #2a4a6b;border-radius:16px;padding:16px}
+.av-time{text-align:center;font-weight:900;font-size:clamp(1rem,2.6vw,1.5rem)}
+.av-time.nos{color:var(--ama)}
+.av-centro{text-align:center}
+.av-gols{font-size:clamp(2.6rem,8vw,4.2rem);font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.av-gols small{font-size:.5em;color:var(--mut);margin:0 10px}
+.av-gols span.pisca{animation:avgol 1s ease 2}
+@keyframes avgol{50%{color:var(--ama);transform:scale(1.2)}}
+.av-gols span{display:inline-block}
+.av-per{color:var(--mut);font-weight:700;margin-top:6px}
+.av-rel{font-size:2.4rem;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ama)}
+.av-rel.corre{color:#7ee2a8}
+.av-rel.fim{color:var(--verm);animation:pisca 1s infinite}
+.av-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.av-btns button,.av-adv button{background:var(--panel2);color:var(--txt);border:1px solid #2a4a6b;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
+.av-btns button.av-go{background:var(--verde);border-color:var(--verde)}
+.av-btns button.perigo{background:var(--verm);border-color:var(--verm)}
+.av-adv{display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0;color:var(--mut)}
+.av-tab-wrap{overflow-x:auto}
+.av-tab{min-width:760px}
+.av-tab td,.av-tab th{padding:6px 8px;text-align:center}
+.av-tab td:first-child,.av-tab th:first-child{text-align:left}
+.av-at{display:flex;align-items:center;gap:8px}
+.av-at img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--azul)}
+.av-at .num{background:var(--ama);color:#111;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.75rem;flex:0 0 22px}
+.av-at small{display:block;color:var(--mut);font-size:.72rem}
+.av-ct{display:inline-flex;align-items:center;gap:4px}
+.av-ct button{width:26px;height:26px;border-radius:7px;border:1px solid #2a4a6b;background:var(--panel2);color:var(--txt);font-weight:900;cursor:pointer}
+.av-ct span{min-width:18px;font-weight:900;font-size:1.05rem}
+.av-ct span.pos{color:var(--ama)}
+.av-tab tr.verm-row{opacity:.55}
+.av-chips{display:flex;flex-wrap:wrap;gap:8px}
+.av-chip{display:flex;align-items:center;gap:6px;background:var(--panel);border:2px solid #22384f;border-radius:30px;padding:4px 12px 4px 4px;cursor:pointer;font-weight:700;font-size:.85rem;transition:.2s}
+.av-chip img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.av-chip.sel{border-color:var(--ama);background:#3a3210}
+.av-log{margin-left:20px;max-height:320px;overflow:auto}
+.av-log li{padding:6px 4px;border-bottom:1px dashed #22384f}
+.av-log li b{color:var(--ama);font-variant-numeric:tabular-nums}
+header .prof{margin-top:8px;display:inline-block;background:#ffffff1a;border:1px solid #ffffff33;border-radius:20px;padding:5px 16px;color:#fff;font-size:1rem}
+.av-quadra{margin:12px 0}
+.av-pl{transition:opacity .4s}
+.av-pl.entra{animation:avEntra .9s ease;transform-box:fill-box;transform-origin:center}
+@keyframes avEntra{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.av-fx{font-weight:900;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:1.5px;animation:avFx 1.8s ease forwards;transform-box:fill-box;transform-origin:center}
+@keyframes avFx{0%{opacity:0;transform:scale(.4)}15%{opacity:1;transform:scale(1.15)}75%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.av-cart{animation:avCart 1.8s ease forwards}
+@keyframes avCart{0%{opacity:0;transform:translateY(8px)}15%,75%{opacity:1;transform:none}100%{opacity:0}}
+.av-login{display:flex;justify-content:center;padding:30px 0}
+.av-login-box{background:var(--panel);border:1px solid #2a4a6b;border-radius:16px;padding:24px;width:100%;max-width:360px;text-align:center}
+.av-login-box .qt-f{text-align:left}
+.av-entrar{width:100%;background:var(--verde);color:#fff;border:none;border-radius:10px;padding:11px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:6px}
+.av-lmsg{min-height:22px;margin-top:10px;font-weight:700;color:var(--verm)}
+.av-lmsg.ok{color:#7ee2a8}
+.av-login-box.erro{animation:avTreme .4s}
+@keyframes avTreme{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.av-sessao{display:flex;justify-content:flex-end;align-items:center;gap:8px;color:var(--mut);margin-bottom:8px}
+.av-sessao button{background:var(--panel2);color:var(--txt);border:1px solid #2a4a6b;border-radius:8px;padding:5px 12px;cursor:pointer}
+.qt-f{display:block;font-size:.85rem;color:var(--mut);margin-bottom:10px;text-align:left}
+.qt-f input{display:block;width:100%;margin-top:4px;background:#0b1624;color:var(--txt);border:1px solid #2a4a6b;border-radius:8px;padding:10px;font-size:1rem;font-family:inherit}
+.qt-f input:focus{outline:2px solid var(--azul)}
+.av-login{display:flex;justify-content:center;padding:40px 10px}
+.av-login-box{background:var(--panel);border:1px solid #2a4a6b;border-radius:18px;padding:28px 26px;width:100%;max-width:360px;text-align:center}
+.av-login-box input{display:block;width:100%;margin:10px 0;background:#0b1624;color:var(--txt);border:1px solid #2a4a6b;border-radius:10px;padding:12px;font-size:1rem}
+.av-login-box button{width:100%;background:var(--verde);color:#fff;border:none;border-radius:10px;padding:12px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:6px}
+.av-erro{color:var(--verm);font-weight:700;min-height:22px;margin-top:10px}
+.av-login-box.treme{animation:treme .4s}
+@keyframes treme{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.av-sair{background:var(--panel2);color:var(--txt);border:1px solid #2a4a6b;border-radius:10px;padding:7px 14px;cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>🤾 Handebol: regras, defesa e táticas</h1>
+  <p>Guia animado baseado nas regras da Federação Internacional de Handebol (IHF)</p>
+  <p class="prof">👨‍🏫 Professor: <b>Gabriel Lélis</b></p>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<!-- 1 QUADRA -->
+<section data-t="Quadra">
+  <h2>Quadra de handebol</h2>
+  <p class="sub">Clique nos botões para destacar cada parte da quadra.</p>
+  <div class="two">
+    <div class="stage"><svg id="svgQuadra" viewBox="-20 -22 440 248"></svg>
+      <div class="btns" id="btnQuadra"></div>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="card"><b class="big">40 m</b>Comprimento</div>
+      <div class="card"><b class="big">20 m</b>Largura</div>
+      <div class="card"><b class="big">3 × 2 m</b>Gol (largura × altura)</div>
+      <div class="card"><b class="big">6 m</b>Área do goleiro</div>
+      <div class="card"><b class="big">9 m</b>Linha de tiro livre</div>
+      <div class="card"><b class="big">7 m</b>Marca do pênalti</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 JOGADORES E TEMPO -->
+<section data-t="Jogadores e tempo">
+  <h2>Jogadores e duração</h2>
+  <p class="sub">7 em quadra por equipe: 1 goleiro e 6 jogadores de linha. Substituições ilimitadas pela zona de substituição.</p>
+  <div class="two">
+    <div class="stage"><svg id="svgSub" viewBox="-20 -30 440 256"></svg><div class="cap" id="capSub"></div></div>
+    <div>
+      <ul class="lista">
+        <li><b>7 jogadores</b> em quadra por equipe (1 goleiro + 6 de linha).</li>
+        <li>O número de inscritos depende do regulamento da competição (na IHF, até 16 por equipe).</li>
+        <li><b>Substituições ilimitadas</b>, a qualquer momento, sem parar o jogo.</li>
+        <li>Quem sai e quem entra passam pela <b>zona de substituição</b> da própria equipe.</li>
+        <li>Partida adulta: <b>2 × 30 minutos</b>, intervalo geralmente de <b>10 minutos</b>.</li>
+        <li>Em caso de empate pode haver prorrogação, conforme o regulamento.</li>
+      </ul>
+      <div class="cronos">
+        <div class="box"><small id="perLabel">1º tempo</small><span class="relogio" id="relJogo">00:00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 BOLA -->
+<section data-t="Com a bola">
+  <h2>Movimentação com a bola</h2>
+  <p class="sub">3 segundos, 3 passos e um único drible por posse.</p>
+  <div class="grid">
+    <div class="card"><div class="mini"><svg class="ring" viewBox="0 0 86 86"><circle class="bg" cx="43" cy="43" r="36"/><circle class="fg" cx="43" cy="43" r="36"/></svg><span class="ringnum" id="ringNum">3</span></div><b>Até 3 segundos</b> segurando a bola.</div>
+    <div class="card"><div class="mini" style="gap:18px"><div class="pe">👣<span>1</span></div><div class="pe">👣<span>2</span></div><div class="pe">👣<span>3</span></div></div><b>Até 3 passos</b> segurando a bola.</div>
+    <div class="card"><div class="mini"><div class="quica"></div><div class="chao"></div></div><b>Pode driblar</b> (quicar a bola) para avançar.</div>
+    <div class="card"><div class="mini"><div class="quica" style="animation-duration:.5s"></div><div class="chao"></div><span class="xbig">✗</span></div><b>Parou o drible?</b> Não pode começar outro drible.</div>
+    <div class="card"><div class="mini"><span style="font-size:3rem">🦶</span><span class="xbig">✗</span></div><b>Não pode</b> tocar a bola com o pé ou a perna abaixo do joelho (exceto quando a bola é lançada pelo adversário).</div>
+    <div class="card"><div class="mini"><span style="font-size:3rem">🙌</span></div><b>Pode</b> passar, arremessar e receber a bola com as mãos.</div>
+  </div>
+  <h3>Veja a sequência completa</h3>
+  <div class="stage"><svg id="svgBola" viewBox="175 -15 240 230"></svg><div class="cap" id="capBola"></div></div>
+</section>
+
+<!-- 4 ÁREA -->
+<section data-t="Área do goleiro">
+  <h2>Área do goleiro (6 metros)</h2>
+  <p class="sub">Somente o goleiro pode ficar dentro da área.</p>
+  <div class="two">
+    <div class="stage"><svg id="svgArea" viewBox="175 -15 240 230"></svg><div class="cap" id="capArea"></div></div>
+    <ul class="lista">
+      <li>Somente o <b>goleiro</b> pode permanecer na área de gol.</li>
+      <li>O atacante pode <b>saltar sobre a área</b> e arremessar, desde que solte a bola antes de tocar o chão dentro da área.</li>
+      <li>Atacante que pisa na área com a bola: <b>tiro de meta</b> (ou tiro livre, conforme a situação).</li>
+      <li>Defensor que entra na área e impede uma chance clara de gol: <b>tiro de 7 metros</b>.</li>
+      <li>Defensor que entra sem impedir chance clara: normalmente <b>tiro livre</b>.</li>
+      <li>O goleiro pode defender com <b>qualquer parte do corpo</b> dentro da área.</li>
+      <li>O goleiro pode sair da área e jogar como jogador de linha.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 COBRANÇAS -->
+<section data-t="Cobranças">
+  <h2>Tipos de cobrança</h2>
+  <p class="sub">Passe o mouse ou toque em cada linha para ver o local na quadra.</p>
+  <div class="two">
+    <table id="tabCob">
+      <thead><tr><th>Cobrança</th><th>Quando acontece</th></tr></thead>
+      <tbody>
+        <tr data-k="saida"><td>⚪ Tiro de saída</td><td>Início de cada período e após gol</td></tr>
+        <tr data-k="lateral"><td>↔️ Tiro lateral</td><td>Bola sai pela linha lateral</td></tr>
+        <tr data-k="meta"><td>🥅 Tiro de meta</td><td>Bola sai pela linha de fundo tocada pelo atacante ou pelo goleiro defensor</td></tr>
+        <tr data-k="livre"><td>🟠 Tiro livre</td><td>Infração às regras</td></tr>
+        <tr data-k="sete"><td>🎯 Tiro de 7 metros</td><td>Oportunidade clara de gol impedida ilegalmente</td></tr>
+      </tbody>
+    </table>
+    <div class="stage"><svg id="svgCob" viewBox="-20 -22 440 248"></svg><div class="cap" id="capCob">Escolha uma cobrança na tabela.</div></div>
+  </div>
+</section>
+
+<!-- 6 PUNIÇÕES -->
+<section data-t="Punições">
+  <h2>Faltas e punições</h2>
+  <p class="sub">As punições são progressivas.</p>
+  <div class="grid">
+    <div class="card" style="text-align:center"><div class="mini"><div class="cartao c-ama"></div></div><b>Cartão amarelo</b><br>Advertência ao jogador.</div>
+    <div class="card" style="text-align:center"><div class="mini"><span class="relogio" id="rel2">2:00</span></div><b>Exclusão de 2 minutos</b><br>Jogador fica fora e a equipe joga com um a menos.</div>
+    <div class="card" style="text-align:center"><div class="mini"><div class="cartao c-verm" style="animation-delay:.3s"></div></div><b>Cartão vermelho</b><br>Desqualificação. Também após 3 exclusões de 2 minutos.</div>
+    <div class="card" style="text-align:center"><div class="mini"><div class="cartao c-azul" style="animation-delay:.6s"></div></div><b>Cartão azul</b><br>Acompanha o vermelho quando haverá relatório escrito.</div>
+  </div>
+  <h3>Exemplos de faltas</h3>
+  <div class="grid">
+    <div class="card">✋ Empurrar o adversário</div>
+    <div class="card">👕 Segurar pela camisa</div>
+    <div class="card">💪 Agarrar ou puxar o braço</div>
+    <div class="card">💥 Golpear ou atingir o adversário</div>
+    <div class="card">🚫 Entrar na área do goleiro para obter vantagem</div>
+    <div class="card">⚠️ Conduta antidesportiva e colocar o adversário em perigo</div>
+  </div>
+</section>
+
+<!-- 7 POSIÇÕES -->
+<section data-t="Posições">
+  <h2>Posições dos jogadores</h2>
+  <p class="sub">Passe o mouse ou toque em cada posição para destacar o jogador.</p>
+  <div class="two">
+    <div class="stage"><svg id="svgPos" viewBox="175 -15 240 230"></svg></div>
+    <div>
+      <div class="btns" id="btnPosModo"><button class="on" data-m="at">Ataque</button><button data-m="df">Defesa</button></div>
+      <table id="tabPos"><tbody></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- 8 JOGO PASSIVO -->
+<section data-t="Jogo passivo">
+  <h2>Jogo passivo</h2>
+  <p class="sub">A equipe não pode ficar trocando passes sem tentar atacar.</p>
+  <div class="two">
+    <div class="stage rel"><svg id="svgPas" viewBox="175 -15 240 230"></svg>
+      <div class="ref" id="refPas">🙋 Aviso de passivo</div>
+      <div class="cont" id="contPas">Passes: 0 / 4</div>
+      <div class="cap" id="capPas"></div></div>
+    <ul class="lista">
+      <li>O árbitro levanta o braço para sinalizar o <b>aviso de jogo passivo</b>.</li>
+      <li>Depois do aviso, a equipe tem no <b>máximo 4 passes</b> para finalizar ao gol.</li>
+      <li>Se não finalizar dentro desse limite, a <b>bola passa para o adversário</b>.</li>
+      <li>Não existe cronômetro individual de 30 segundos por ataque: o árbitro avalia se a equipe está tentando atacar.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9 DEFESA -->
+<section data-t="Regras de defesa">
+  <h2>Regras de defesa</h2>
+  <p class="sub">O contato físico é permitido, mas dentro dos limites das regras. <span style="color:#111;background:#e4e4e4;padding:2px 8px;border-radius:6px;font-weight:700">⚫ Atacante</span> <span style="color:#fff;background:#d32f2f;padding:2px 8px;border-radius:6px;font-weight:700">🔴 Defensor</span></p>
+  <h3 style="color:var(--verde)">✓ É permitido</h3>
+  <div class="pg-grid" id="defOk" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))"></div>
+  <h3 style="color:var(--verm)">✗ Não é permitido</h3>
+  <div class="pg-grid" id="defNo" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))"></div>
+</section>
+
+<!-- 10 SISTEMAS DEFENSIVOS -->
+<section data-t="Sistemas defensivos">
+  <h2>Sistemas defensivos</h2>
+  <p class="sub">Escolha o sistema e veja os defensores (vermelho) se reorganizarem.</p>
+  <div class="two">
+    <div class="stage"><svg id="svgDef" viewBox="175 -15 240 230"></svg>
+      <div class="legenda"><span><i class="dot" style="background:#e5484d"></i>Defesa</span><span><i class="dot" style="background:#2f80ed"></i>Ataque</span><span><i class="dot" style="background:#30a46c"></i>Goleiro</span></div></div>
+    <div>
+      <div class="btns" id="btnDef"></div>
+      <div class="card" id="txtDef"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 ATAQUE -->
+<section data-t="Jogadas de ataque">
+  <h2>Estratégias de ataque</h2>
+  <p class="sub">Escolha uma jogada para ver a animação.</p>
+  <div class="btns" id="btnAtq"></div>
+  <div class="stage"><svg id="svgAtq" viewBox="175 -15 240 230"></svg><div class="cap" id="capAtq"></div></div>
+</section>
+
+<!-- 12 PLANO -->
+<section data-t="Plano de jogo">
+  <h2>Estratégia para cada situação</h2>
+  <p class="sub">Toque em uma situação para ver a estratégia animada.</p>
+  <div class="two">
+    <div class="stage rel" id="pjStage"><svg id="svgPJ" viewBox="175 -15 240 230"></svg>
+      <div class="cont" id="pjClock" style="display:none">⏱ 0:10</div>
+      <div class="cap" id="capPJ"></div>
+      <div class="legenda" id="pjLeg"></div></div>
+    <table id="tabPJ">
+      <thead><tr><th>Situação</th><th>Estratégia</th></tr></thead>
+      <tbody>
+        <tr data-k="s60"><td>💪 Adversário muito forte</td><td>Defesa 6:0</td></tr>
+        <tr data-k="s51"><td>🎯 Armador adversário perigoso</td><td>Defesa 5:1</td></tr>
+        <tr data-k="s42"><td>🔁 Adversário troca muitos passes</td><td>Defesa 4:2</td></tr>
+        <tr data-k="sCA"><td>🤾 Recuperou a bola</td><td>Contra-ataque</td></tr>
+        <tr data-k="sCP"><td>🧱 Defesa adversária fechada</td><td>Cruzamentos e jogadas com pivô</td></tr>
+        <tr data-k="sFim"><td>⏱️ Faltam poucos segundos</td><td>Finalização rápida e organizada</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Durante o jogo</h3>
+  <div class="grid pj-dur" id="pjDur">
+    <div class="card"><span class="pj-ic" style="--a:olhar">🔍</span>Observar os pontos fracos do adversário</div>
+    <div class="card"><span class="pj-ic" style="--a:segura">🤲</span>Evitar perder a bola</div>
+    <div class="card"><span class="pj-ic" style="--a:acena">👋</span>Comunicar-se com os companheiros</div>
+    <div class="card"><span class="pj-ic" style="--a:ritmo">⚡</span>Alternar jogadas rápidas e lentas</div>
+    <div class="card"><span class="pj-ic" style="--a:pulsa">7×6</span>Aproveitar a superioridade numérica</div>
+    <div class="card"><span class="pj-ic" style="--a:segura">🛡️</span>Organizar a defesa depois de perder a posse</div>
+    <div class="card"><span class="pj-ic" style="--a:gira">⏱️</span>Controlar o placar e o tempo restante</div>
+  </div>
+
+  <h3>Exemplo de plano</h3>
+  <p class="sub">A linha do tempo avança sozinha. Toque em um passo para ver a animação.</p>
+  <div class="pj-tl" id="pjTL">
+    <div class="pj-st" data-k="s60"><span>1</span><b>1º tempo</b>Começar com defesa 6:0</div>
+    <div class="pj-st" data-k="sCA"><span>2</span><b>Recuperou a bola</b>Contra-ataque</div>
+    <div class="pj-st" data-k="s51"><span>3</span><b>Adversário forte pelo centro</b>Testar defesa 5:1</div>
+    <div class="pj-st" data-k="sCP"><span>4</span><b>No ataque</b>Cruzamentos e pivô</div>
+    <div class="pj-st" data-k="sFim"><span>5</span><b>Minutos finais</b>Controlar a posse e buscar boas chances de gol</div>
+  </div>
+</section>
+
+<!-- PLANO TÁTICO -->
+<section data-t="Plano tático A B C D">
+  <h2>Plano tático: Planos A, B, C e D</h2>
+  <p class="sub">Quatro planos de ataque e jogadas ensaiadas, pensados para competições de handebol de surdos.</p>
+  <div class="pt-plano">
+    <div class="card" style="--c:#2f80ed"><span class="letra">A</span><b>Ataque organizado 3:3</b><br><small>Controlar o jogo</small></div>
+    <div class="card" style="--c:#30a46c"><span class="letra">B</span><b>Ataque com dois pivôs 2:4</b><br><small>Romper defesa fechada</small></div>
+    <div class="card" style="--c:#f2994a"><span class="letra">C</span><b>Ataque rápido e contra-ataque</b><br><small>Surpreender o adversário</small></div>
+    <div class="card" style="--c:#e5484d"><span class="letra">D</span><b>Ataque especial e finalização decisiva</b><br><small>Buscar o gol em situações difíceis</small></div>
+  </div>
+  <h3>Jogadas ensaiadas</h3>
+  <div class="btns" id="ptBtns"></div>
+  <div class="two">
+    <div class="stage rel"><svg id="svgPT" viewBox="175 -15 240 230"></svg><div class="cap" id="capPT"></div></div>
+    <div class="card" id="ptInfo"></div>
+  </div>
+
+  <h3>Comunicação visual: código dos planos</h3>
+  <div class="pg-grid" id="sinaisPlano" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))"></div>
+  <div class="pt-aviso">Os gestos são propostas de código interno, não sinais oficiais de arbitragem nem sinais universais de Libras. Devem ser combinados e treinados por toda a equipe.</div>
+
+  <h3>Quando mudar de plano?</h3>
+  <table>
+    <thead><tr><th>Situação durante o jogo</th><th>Plano</th></tr></thead>
+    <tbody>
+      <tr><td>Jogo equilibrado</td><td><b style="color:#2f80ed">A</b></td></tr>
+      <tr><td>Defesa adversária muito fechada</td><td><b style="color:#30a46c">B</b></td></tr>
+      <tr><td>Adversário demora a retornar</td><td><b style="color:#f2994a">C</b></td></tr>
+      <tr><td>Recuperar placar nos minutos finais</td><td><b style="color:#e5484d">D</b></td></tr>
+      <tr><td>Armadores não conseguem infiltrar</td><td><b style="color:#30a46c">B</b></td></tr>
+      <tr><td>Equipe recupera muitas bolas</td><td><b style="color:#f2994a">C</b></td></tr>
+      <tr><td>Precisa controlar a partida</td><td><b style="color:#2f80ed">A</b></td></tr>
+      <tr><td>Última oportunidade de gol</td><td><b style="color:#e5484d">D</b></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Treinamento das quatro estratégias (90 minutos)</h3>
+  <div class="pt-treino">
+    <div style="flex:10;background:#9fb3c8">Aquec. 10</div>
+    <div style="flex:15;background:#2f80ed;animation-delay:.1s">Plano A 15</div>
+    <div style="flex:15;background:#30a46c;animation-delay:.2s">Plano B 15</div>
+    <div style="flex:15;background:#f2994a;animation-delay:.3s">Plano C 15</div>
+    <div style="flex:15;background:#e5484d;animation-delay:.4s">Plano D 15</div>
+    <div style="flex:15;background:#f6d24a;animation-delay:.5s">Simulação 15</div>
+    <div style="flex:5;background:#c9a66b;animation-delay:.6s">5</div>
+  </div>
+  <small style="color:var(--mut)">Aquecimento e passes 10 min · Planos A, B, C e D 15 min cada · Simulação de jogo 15 min · Avaliação técnica 5 min</small>
+
+  <h3>Simulação de uma partida (final de campeonato)</h3>
+  <div class="pt-linha"><div class="mk"></div></div>
+  <div class="grid" id="ptFases">
+    <div class="card pt-fase" style="border-top:5px solid #2f80ed"><b>0 a 15 min</b><br>Começar com o <b>Plano A</b>. Observar a defesa adversária e organizar o ataque.</div>
+    <div class="card pt-fase" style="border-top:5px solid #30a46c"><b>15 a 30 min</b><br>Se a defesa estiver muito fechada, usar o <b>Plano B</b>.</div>
+    <div class="card pt-fase" style="border-top:5px solid #f2994a"><b>30 a 45 min</b><br>Usar o <b>Plano C</b> para aproveitar os contra-ataques.</div>
+    <div class="card pt-fase" style="border-top:5px solid #e5484d"><b>45 a 60 min</b><br>Avaliar o placar. Se estiver perdendo, usar o <b>Plano D</b>.</div>
+  </div>
+  <p class="sub" style="margin-top:8px">Os minutos são um exemplo. A mudança de plano depende do placar, do adversário, do desgaste físico e das situações da partida.</p>
+
+  <h3>Ficha de análise do treinador</h3>
+  <table>
+    <thead><tr><th>Indicador</th><th>O que observar</th></tr></thead>
+    <tbody>
+      <tr><td>🎯 Eficiência de ataque</td><td>Quantos arremessos resultaram em gols</td></tr>
+      <tr><td>❌ Perdas de bola</td><td>Quantos erros de passe e recepção</td></tr>
+      <tr><td>🔀 Cruzamentos</td><td>Quantos criaram oportunidades</td></tr>
+      <tr><td>🧱 Pivô</td><td>Quantas oportunidades foram criadas</td></tr>
+      <tr><td>⚡ Contra-ataques</td><td>Quantos gols foram marcados</td></tr>
+      <tr><td>👀 Comunicação</td><td>Se os atletas entenderam os sinais</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- QUADRO TÁTICO -->
+<section data-t="Quadro tático">
+  <h2>Quadro tático: jogadas de ataque</h2>
+  <p class="sub">Escolha uma jogada de A a L e clique em ▶ Play. Para trocar uma atleta, toque em uma jogadora em quadra e depois em uma do banco.</p>
+  <div class="qt-wrap">
+    <div>
+      <div class="stage rel"><svg id="qtSvg" viewBox="175 -15 240 230"></svg>
+        <div class="cont" id="qtClock" style="display:none">⏱ 0:15</div>
+        <div class="cap" id="qtCap">Escolha uma jogada e clique em ▶ Play.</div></div>
+      <div class="qt-ctrl">
+        <button id="qtPlay" class="qt-btn qt-go">▶ Play</button>
+        <button id="qtStop" class="qt-btn">⏹ Parar</button>
+        <label>Velocidade <select id="qtVel"><option value="0.6">Lenta</option><option value="1" selected>Normal</option><option value="1.6">Rápida</option></select></label>
+        <label><input type="checkbox" id="qtLoop" checked> Repetir</label>
+      </div>
+    </div>
+    <div>
+      <div class="qt-planos" id="qtPlanos"></div>
+      <div class="card" id="qtInfo" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <h3>Elenco e trocas</h3>
+  <div class="qt-troca-msg" id="qtMsg">Toque em uma jogadora <b>em quadra</b> e depois em uma do <b>banco</b> para trocar.</div>
+  <h4 class="qt-h4">Em quadra</h4>
+  <div class="qt-elenco" id="qtQuadra"></div>
+  <h4 class="qt-h4">Banco</h4>
+  <div class="qt-elenco" id="qtBanco"></div>
+</section>
+
+<!-- PICTOGRAMAS -->
+<section data-t="Pictogramas">
+  <h2>Handebol em pictogramas</h2>
+  <p class="sub">Movimentos do handebol em animação: ataque, defesa, goleiro e arbitragem.</p>
+  <div class="pg-ctrl"><button id="pgPausa">⏸ Pausar</button><label>Velocidade <input type="range" id="pgVel" min="0.3" max="2" step="0.1" value="1"></label></div>
+  <div class="pg-hero" id="pgHero"></div>
+  <div class="pg-grid" id="pgGrid"></div>
+</section>
+
+<!-- 13 RESUMO -->
+<section data-t="Resumo">
+  <h2>Resumo para memorizar</h2>
+  <div class="grid" id="resumo"></div>
+  <h3>Outras regras importantes</h3>
+  <ul class="lista">
+    <li>O gol vale quando a bola <b>ultrapassa completamente</b> a linha de gol.</li>
+    <li>Após o tiro de saída, o jogador não pode receber a bola de volta antes que ela toque outro jogador.</li>
+    <li>Não é permitido colocar o adversário em perigo.</li>
+    <li>Os árbitros usam gestos para indicar: jogo passivo, tiro livre, tiro de 7 metros, gol válido, falta de ataque, entrada na área, exclusão de 2 minutos e desqualificação.</li>
+  </ul>
+</section>
+
+<!-- AO VIVO -->
+<section data-t="Ao vivo">
+  <div id="avLogin" class="av-login">
+    <div class="av-login-box">
+      <div style="font-size:2.4rem">🔒</div>
+      <h2>Área restrita</h2>
+      <p class="sub">Entre para registrar o jogo ao vivo.</p>
+      <input id="avUser" placeholder="Login" autocomplete="username">
+      <input id="avPass" type="password" placeholder="Senha" autocomplete="current-password">
+      <button id="avEntrar">Entrar</button>
+      <div id="avErro" class="av-erro"></div>
+    </div>
+  </div>
+  <div id="avConteudo" hidden>
+  <div style="text-align:right"><button id="avSair" class="av-sair">🔓 Sair</button></div>
+
+  <h2>🔴 Ao vivo</h2>
+  <p class="sub">Escolha o jogo, controle o tempo e registre gols, faltas, cartões e substituições. Os dados ficam salvos neste navegador.</p>
+  <div class="av-jogos" id="avJogos"></div>
+
+  <div class="av-placar">
+    <div class="av-time" id="avCasa"></div>
+    <div class="av-centro">
+      <div class="av-gols"><span id="avGC">0</span><small>×</small><span id="avGF">0</span></div>
+      <div class="av-per" id="avPer">1º tempo</div>
+      <div class="av-rel" id="avRel">00:00</div>
+      <div class="av-btns">
+        <button id="avIni" class="av-go">▶ Iniciar</button>
+        <button id="avPar">⏸ Parar</button>
+        <button id="avT2">2º tempo</button>
+        <button id="avZT">↺ Zerar tempo</button>
+      </div>
+    </div>
+    <div class="av-time" id="avFora"></div>
+  </div>
+  <div class="av-adv" id="avAdvBox"></div>
+  <div class="stage av-quadra"><svg id="avSvg" viewBox="-20 -22 440 248"></svg>
+    <div class="legenda" id="avLeg">Atletas em quadra da FDSERJ/RJ. Os lances aparecem aqui em tempo real.</div></div>
+
+  <h3>Atletas</h3>
+  <div class="av-tab-wrap"><table class="av-tab" id="avTab"></table></div>
+
+  <h3>Substituição</h3>
+  <div class="qt-troca-msg" id="avSubMsg">Toque em uma atleta <b>em quadra</b> e depois em uma <b>reserva</b>.</div>
+  <h4 class="qt-h4">Em quadra</h4><div class="av-chips" id="avQuadra"></div>
+  <h4 class="qt-h4">Reservas</h4><div class="av-chips" id="avBanco"></div>
+
+  <h3>Lances do jogo</h3>
+  <ol class="av-log" id="avLog"></ol>
+
+  <div class="av-btns" style="margin-top:16px;justify-content:flex-start">
+    <button id="avPDF" class="av-go">📄 Salvar relatório PDF</button>
+    <button id="avZerar">🗑 Zerar este jogo</button>
+  </div>
+  </div>
+</section>
+
+<div class="nav2"><button id="prev">← Anterior</button><button id="next">Próximo →</button></div>
+</main>
+<footer>Material didático sobre as regras oficiais do handebol (IHF) · Professor Gabriel Lélis</footer>
+
+<script>
+/* ---------- ELENCO (compartilhado por todas as abas) ---------- */
+window.ELENCO={
+ FOTOS:{"arielly": "data:image/jpeg;base64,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", "barbara": "data:image/jpeg;base64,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", "gabriela": "data:image/jpeg;base64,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", "jenifer": "data:image/jpeg;base64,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", "mariana": "data:image/jpeg;base64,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", "milena": "data:image/jpeg;base64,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", "nicole": "data:image/jpeg;base64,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", "tayane": "data:image/jpeg;base64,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", "thaiza": "data:image/jpeg;base64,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", "thayane": "data:image/jpeg;base64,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"},
+ ATL:[{n:1,nome:"Arielly Silva",f:"arielly",gk:true},{n:2,nome:"Gabriela Santos",f:"gabriela"},{n:3,nome:"Mariana Fuzetti",f:"mariana"},
+  {n:4,nome:"Milena Luiza",f:"milena"},{n:5,nome:"Barbara Souza",f:"barbara"},{n:6,nome:"Jenifer Santos",f:"jenifer"},
+  {n:7,nome:"Thaiza Pinnola",f:"thaiza"},{n:8,nome:"Nicole Silva",f:"nicole"},{n:9,nome:"Thayane Moraes",f:"thayane"},{n:10,nome:"Tayane Fullin",f:"tayane"}],
+ esc:{GO:0,PE:1,AE:2,C:3,AD:4,PD:5,P:6},banco:[7,8,9]
+};
+(function(){
+ const NS="http://www.w3.org/2000/svg",E=window.ELENCO;
+ const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+ const ROLE={GO:"GO",GKa:"GO",PE:"PE",AE:"AE",AC:"C",C:"C",AD:"AD",PD:"PD",PV:"P",P:"P",P1:"P",X:"X",N7:"X",P2:"X"};
+ const DMAP={d1:"PE",d2:"AE",d3:"C",d4:"P",d5:"AD",d6:"PD",GK:"GO"};
+ const COR={azul:"#2f80ed",verm:"#e5484d",gk:"#30a46c"};
+ const idxSlot=s=>s==="X"?E.banco[0]:E.esc[s];
+ let nClip=0;
+ function clipId(svg){if(!svg.dataset.clip){svg.dataset.clip="fclip"+(++nClip);}const id=svg.dataset.clip;
+   if(!svg.querySelector("#"+id)){const d=mk("defs",{},svg);const c=mk("clipPath",{id,clipPathUnits:"objectBoundingBox"},d);mk("circle",{cx:.5,cy:.5,r:.5},c);}return id;}
+ window.fotoNode=function(parent,idx,x,y,cor,svg){
+   const a=E.ATL[idx],g=mk("g",{transform:`translate(${x},${y})`},parent),cid=clipId(svg||parent.ownerSVGElement);
+   mk("circle",{r:10.5,fill:cor||"#2f80ed",stroke:"#fff","stroke-width":.8},g);
+   mk("image",{href:E.FOTOS[a.f],x:-9.5,y:-9.5,width:19,height:19,"clip-path":`url(#${cid})`,preserveAspectRatio:"xMidYMid slice"},g);
+   mk("circle",{cx:7.5,cy:-7.5,r:4.2,fill:"#f6d24a",stroke:"#111","stroke-width":.6},g);
+   const t=mk("text",{x:7.5,y:-7.5,style:"font-size:5px;fill:#111;font-weight:800;text-anchor:middle;dominant-baseline:central"},g);t.textContent=a.n;
+   const n=mk("text",{y:15,style:"font-size:5px;fill:#fff;font-weight:800;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#000a;stroke-width:1.4px"},g);n.textContent=a.nome.split(" ")[0];
+   return g;
+ };
+ window.decoraFotos=function(sc){
+   const modo=sc.fotosTime||"azul",usados=new Set(),pend=[];
+   const desenha=(id,idx,team)=>{const body=sc.p[id].g.querySelector(".body");body.innerHTML="";window.fotoNode(body,idx,0,0,COR[team],sc.svg);};
+   for(const id in sc.p){
+     const P=sc.p[id],team=["azul","verm","gk"].find(c=>P.g.classList.contains(c));
+     let nosso;
+     if(modo==="all")nosso=true;
+     else if(team==="gk")nosso=modo==="azul"?P.x<200:P.x>200;
+     else nosso=team===modo;
+     if(!nosso)continue;
+     const slot=(modo!=="azul"&&DMAP[id])||ROLE[id];
+     const idx=slot?idxSlot(slot):null;
+     if(idx==null||usados.has(idx)){pend.push([id,team]);continue;}
+     usados.add(idx);desenha(id,idx,team);
+   }
+   const pool=[...["PE","AE","C","AD","PD","P"].map(s=>E.esc[s]),...E.banco].filter(i=>!usados.has(i));
+   pend.forEach(([id,team])=>{const idx=pool.shift();if(idx==null)return;usados.add(idx);desenha(id,idx,team);});
+ };
+})();
+</script>
+<script>
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- QUADRA ---------- */
+function drawCourt(svg,opts={}){
+  const g=el("g",{},svg);
+  el("rect",{x:-20,y:-30,width:440,height:270,fill:"#c9a66b"},g);
+  el("rect",{x:0,y:0,width:400,height:200,fill:"#3d8fd6"},g);
+  const lado=(t)=>{
+    const s=el("g",{transform:t},g);
+    el("path",{d:"M0,25 A60,60 0 0 1 60,85 L60,115 A60,60 0 0 1 0,175 Z",fill:"#f6d24a",stroke:"#fff","stroke-width":1.3},s);
+    el("path",{d:"M43.3,0 A90,90 0 0 1 90,85 L90,115 A90,90 0 0 1 43.3,200",fill:"none",stroke:"#fff","stroke-width":1.3,"stroke-dasharray":"5 4"},s);
+    el("line",{x1:70,y1:95,x2:70,y2:105,stroke:"#fff","stroke-width":1.8},s);
+    el("line",{x1:40,y1:99,x2:40,y2:101,stroke:"#fff","stroke-width":1.8},s);
+    el("rect",{x:-9,y:85,width:9,height:30,fill:"#fff",stroke:"#d33","stroke-width":1.5,"stroke-dasharray":"3 3"},s);
+  };
+  lado("");lado("translate(400,0) scale(-1,1)");
+  el("rect",{x:0,y:0,width:400,height:200,fill:"none",stroke:"#fff","stroke-width":1.6},g);
+  el("line",{x1:200,y1:0,x2:200,y2:200,stroke:"#fff","stroke-width":1.3},g);
+  [155,245].forEach(x=>el("line",{x1:x,y1:-5,x2:x,y2:5,stroke:"#fff","stroke-width":1.5},g));
+  return g;
+}
+
+/* ---------- MOTOR DE CENAS ---------- */
+class Scene{
+  constructor(svg,capEl){
+    this.svg=svg;this.cap=capEl;this.p={};this.token=0;
+    drawCourt(svg);
+    this.extra=el("g",{},svg);
+    this.layer=el("g",{},svg);
+    this.flash=el("text",{class:"flash",x:0,y:0},svg);
+  }
+  setup(def){
+    this.layer.innerHTML="";this.extra.innerHTML="";this.p={};
+    def.players.forEach(([id,x,y,team,label])=>{
+      const g=el("g",{class:"pl "+team},this.layer);
+      const b=el("g",{class:"body"},g);
+      el("circle",{class:"c",cx:0,cy:0,r:7},b);
+      const t=el("text",{x:0,y:0},b);t.textContent=label||id;
+      g.style.transitionDuration="0ms";g.style.transform=`translate(${x}px,${y}px)`;
+      this.p[id]={g,x,y};
+    });
+    const bg=el("g",{class:"ball"},this.layer);el("circle",{cx:0,cy:0,r:3.4},bg);
+    bg.style.transitionDuration="0ms";
+    this.ball=bg;this.holder=null;
+    if(def.ball){this.setBall(def.ball,0);} else bg.style.opacity=0;
+    this.flash.classList.remove("show");
+    void this.svg.getBoundingClientRect();
+  }
+  setBall(b,dur){
+    this.ball.style.opacity=1;
+    this.ball.style.transitionDuration=dur+"ms";
+    let x,y;
+    if(typeof b==="string"){this.holder=b;x=this.p[b].x+5;y=this.p[b].y-5;}
+    else{this.holder=null;[x,y]=b;}
+    this.ball.style.transform=`translate(${x}px,${y}px)`;
+  }
+  move(id,[x,y],dur){
+    const P=this.p[id];P.x=x;P.y=y;P.g.style.transitionDuration=dur+"ms";
+    P.g.style.transform=`translate(${x}px,${y}px)`;
+  }
+  showFlash(txt,color,x,y){
+    this.flash.textContent=txt;this.flash.setAttribute("x",x);this.flash.setAttribute("y",y);
+    this.flash.setAttribute("fill",color);this.flash.setAttribute("stroke","#000");this.flash.setAttribute("stroke-width","1");
+    this.flash.classList.add("show");
+  }
+  async run(def,loop=true){
+    const t=++this.token;
+    do{
+      this.setup(def);
+      await sleep(500);
+      for(let i=0;i<def.steps.length;i++){
+        if(t!==this.token)return;
+        const s=def.steps[i],d=s.d||1000,md=s.md||d*0.85;
+        if(s.c&&this.cap)this.cap.innerHTML=`<span class="n">${i+1}</span>${s.c}`;
+        if(s.m)for(const id in s.m)this.move(id,s.m[id],md);
+        if(s.b!==undefined)this.setBall(s.b,s.bd||md);
+        else if(this.holder&&s.m&&s.m[this.holder])this.setBall(this.holder,md);
+        if(s.goal)setTimeout(()=>{if(t===this.token)this.showFlash("GOL!","#f6d24a",s.gx||370,s.gy||40)},md);
+        if(s.flash)setTimeout(()=>{if(t===this.token)this.showFlash(...s.flash)},md);
+        if(s.fx)s.fx(this);
+        await sleep(d);
+      }
+      await sleep(1800);
+    }while(loop&&t===this.token);
+  }
+  stop(){this.token++;}
+}
+
+{const _st=Scene.prototype.setup;Scene.prototype.setup=function(def){_st.call(this,def);if(window.decoraFotos&&this.fotosTime!=="nenhum")decoraFotos(this);};}
+/* ---------- POSIÇÕES BASE (meia quadra, ataque para a direita) ---------- */
+const ATQ={PE:[358,8],AE:[268,48],AC:[250,100],AD:[268,152],PD:[358,192],PV:[336,100]};
+const DEF60={d1:[380,22],d2:[334,52],d3:[326,84],d4:[326,116],d5:[334,148],d6:[380,178]};
+function basePlayers(def=DEF60){
+  const L=[];
+  for(const k in ATQ)L.push([k,...ATQ[k],"azul",k]);
+  let i=1;for(const k in def)L.push([k,...def[k],"verm",""+i++]);
+  L.push(["GK",394,100,"gk","GL"]);
+  return L;
+}
+
+/* ---------- SEÇÃO 1: QUADRA ---------- */
+function initQuadra(){
+  const svg=document.getElementById("svgQuadra");
+  drawCourt(svg);
+  const z=el("g",{},svg);
+  const zonas={
+    "Dimensões":()=>{
+      el("line",{x1:0,y1:-14,x2:400,y2:-14,stroke:"#fff","stroke-width":1,class:"draw"},z);
+      el("text",{x:200,y:-17,class:"dim"},z).textContent="40 m";
+      el("line",{x1:-14,y1:0,x2:-14,y2:200,stroke:"#fff","stroke-width":1,class:"draw"},z);
+      const t=el("text",{x:-17,y:100,class:"dim",transform:"rotate(-90 -17 100)"},z);t.textContent="20 m";
+    },
+    "Área (6 m)":()=>{
+      el("path",{d:"M0,25 A60,60 0 0 1 60,85 L60,115 A60,60 0 0 1 0,175",fill:"none",stroke:"#e5484d","stroke-width":3.5,class:"draw"},z);
+      el("line",{x1:0,y1:100,x2:60,y2:100,stroke:"#e5484d","stroke-width":1,class:"draw"},z);
+      el("text",{x:30,y:96,class:"dim"},z).textContent="6 m";
+    },
+    "Tiro livre (9 m)":()=>{
+      el("path",{d:"M43.3,0 A90,90 0 0 1 90,85 L90,115 A90,90 0 0 1 43.3,200",fill:"none",stroke:"#f2994a","stroke-width":3.5,class:"draw"},z);
+      el("line",{x1:0,y1:130,x2:90,y2:130,stroke:"#f2994a","stroke-width":1,class:"draw"},z);
+      el("text",{x:72,y:126,class:"dim"},z).textContent="9 m";
+    },
+    "Marca de 7 m":()=>{
+      el("circle",{cx:70,cy:100,r:9,fill:"none",stroke:"#e5484d","stroke-width":2.5,class:"draw"},z);
+      el("text",{x:70,y:84,class:"dim"},z).textContent="7 m";
+      el("circle",{cx:40,cy:100,r:6,fill:"none",stroke:"#30a46c","stroke-width":2,class:"draw"},z);
+      el("text",{x:40,y:117,class:"dim"},z).textContent="goleiro 4 m";
+    },
+    "Gol (3 m)":()=>{
+      el("rect",{x:-11,y:83,width:13,height:34,fill:"none",stroke:"#e5484d","stroke-width":2.5,class:"draw"},z);
+      el("text",{x:22,y:80,class:"dim"},z).textContent="3 m";
+    },
+    "Linha central":()=>{
+      el("line",{x1:200,y1:0,x2:200,y2:200,stroke:"#e5484d","stroke-width":3.5,class:"draw"},z);
+    },
+    "Substituição":()=>{
+      el("rect",{x:155,y:-8,width:90,height:16,fill:"#30a46c88",stroke:"#30a46c","stroke-width":2},z);
+      el("text",{x:177,y:-11,class:"dim"},z).textContent="4,5 m";
+      el("text",{x:223,y:-11,class:"dim"},z).textContent="4,5 m";
+    }
+  };
+  const box=document.getElementById("btnQuadra");
+  Object.keys(zonas).forEach((k,i)=>{
+    const b=document.createElement("button");b.textContent=k;
+    b.onclick=()=>{z.innerHTML="";box.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");zonas[k]();};
+    box.appendChild(b);if(i===0)setTimeout(()=>b.click(),50);
+  });
+}
+
+/* ---------- SEÇÃO 2: SUBSTITUIÇÃO + RELÓGIO ---------- */
+let scSub,relTimer;
+function initSub(){scSub=new Scene(document.getElementById("svgSub"),document.getElementById("capSub"));}
+function playSub(){
+  scSub.run({
+    players:[["GK",12,100,"gk","GL"],["A1",80,30,"azul","2"],["A2",95,70,"azul","3"],["A3",110,100,"azul","4"],["A4",95,130,"azul","5"],["A5",80,170,"azul","6"],["A6",130,100,"azul","7"],["R1",170,-22,"azul","8"]],
+    steps:[
+      {c:"7 jogadores em quadra: 1 goleiro (verde) e 6 de linha.",d:1800,fx:s=>{[...s.layer.querySelectorAll(".pl")].forEach(g=>g.classList.remove("hl"))}},
+      {c:"A jogadora destacada vai sair e caminha até a zona de substituição.",m:{A3:[175,8]},d:1600,fx:s=>s.p.A3.g.classList.add("hl")},
+      {c:"Ela sai da quadra pela zona de substituição...",m:{A3:[180,-22]},d:1100},
+      {c:"...e só então a reserva entra pela mesma zona.",m:{R1:[170,8]},d:1100,fx:s=>s.p.R1.g.classList.add("hl")},
+      {c:"Substituições ilimitadas, sem parar o jogo!",m:{R1:[110,100]},d:1800}
+    ]});
+  clearInterval(relTimer);
+  let seg=0,per=1;const r=document.getElementById("relJogo"),l=document.getElementById("perLabel");
+  relTimer=setInterval(()=>{
+    seg+=30;
+    if(per===1&&seg>1800){per=0;seg=0;l.textContent="Intervalo";}
+    else if(per===0&&seg>600){per=2;seg=0;l.textContent="2º tempo";}
+    else if(per===2&&seg>1800){per=1;seg=0;l.textContent="1º tempo";}
+    const m=Math.floor(seg/60),s=seg%60;r.textContent=String(Math.min(per===0?10:30,m)).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  },70);
+}
+
+/* ---------- SEÇÃO 3: BOLA ---------- */
+let scBola,ringT;
+function initBola(){scBola=new Scene(document.getElementById("svgBola"),document.getElementById("capBola"));}
+function playBola(){
+  clearInterval(ringT);let n=3;const rn=document.getElementById("ringNum");rn.textContent=3;
+  ringT=setInterval(()=>{n=n<=1?3:n-1;rn.textContent=n;},1000);
+  scBola.run({
+    players:[["J",215,100,"azul","J"],["C",300,40,"azul","C"],["D1",330,110,"verm","1"]],
+    ball:"J",
+    steps:[
+      {c:"Recebeu a bola. Pode segurar por até 3 segundos.",d:1500},
+      {c:"Passo 1",m:{J:[228,104]},d:650},
+      {c:"Passo 2",m:{J:[241,98]},d:650},
+      {c:"Passo 3",m:{J:[254,104]},d:650},
+      {c:"Quica a bola (drible) para continuar avançando.",m:{J:[278,100]},d:1400,fx:s=>{s.setBall([270,108],400);setTimeout(()=>s.setBall("J",400),450);}},
+      {c:"Segurou de novo: mais 3 passos, mas não pode driblar outra vez.",m:{J:[290,96]},d:1300},
+      {c:"Agora precisa passar ou arremessar.",b:"C",d:1200},
+      {c:"Passe concluído!",m:{C:[320,50]},d:1200}
+    ]});
+}
+
+/* ---------- SEÇÃO 4: ÁREA ---------- */
+let scArea;
+function initArea(){scArea=new Scene(document.getElementById("svgArea"),document.getElementById("capArea"));}
+function playArea(){
+  scArea.run({
+    players:[["A",270,100,"azul","A"],["GK",394,100,"gk","GL"],["B",270,150,"azul","B"]],
+    ball:"A",
+    steps:[
+      {c:"Exemplo 1: o atacante corre e salta antes da linha dos 6 m.",m:{A:[332,100]},d:1300},
+      {c:"No ar, sobre a área, ele solta a bola.",m:{A:[346,100]},d:600,fx:s=>s.p.A.g.classList.add("jump")},
+      {c:"Arremesso feito antes de tocar o chão.",b:[402,88],bd:450,d:900,goal:true,gx:300,gy:30},
+      {c:"Ele cai dentro da área depois de arremessar: VÁLIDO ✓",m:{A:[354,100]},d:1600,fx:s=>{s.p.A.g.classList.remove("jump")}},
+      {c:"Exemplo 2: outro atacante recebe a bola.",b:"B",d:1300,fx:s=>{s.flash.classList.remove("show");}},
+      {c:"Ele pisa dentro da área com a bola: INVÁLIDO ✗",m:{B:[360,145]},d:1600,flash:["✗","#e5484d",360,130]},
+      {c:"Resultado: tiro de meta, a bola fica com o goleiro.",b:"GK",d:1800}
+    ]});
+}
+
+/* ---------- SEÇÃO 5: COBRANÇAS ---------- */
+function initCob(){
+  const svg=document.getElementById("svgCob");drawCourt(svg);
+  const z=el("g",{},svg),cap=document.getElementById("capCob");
+  const marca=(x,y,c)=>{el("circle",{cx:x,cy:y,r:10,fill:"none",stroke:c,"stroke-width":3,class:"draw"},z);el("circle",{cx:x,cy:y,r:3.5,fill:"#f2994a",stroke:"#5a2d00"},z);};
+  const info={
+    saida:["Tiro de saída: no centro da quadra, no início de cada período e após cada gol.",()=>marca(200,100,"#fff")],
+    lateral:["Tiro lateral: cobrado no ponto onde a bola saiu pela linha lateral.",()=>{el("line",{x1:260,y1:-12,x2:260,y2:0,stroke:"#f6d24a","stroke-width":2,"stroke-dasharray":"3 2"},z);marca(260,0,"#f6d24a")}],
+    meta:["Tiro de meta: o goleiro recoloca a bola em jogo de dentro da sua área.",()=>{el("path",{d:"M0,25 A60,60 0 0 1 60,85 L60,115 A60,60 0 0 1 0,175",fill:"none",stroke:"#30a46c","stroke-width":3.5,class:"draw"},z);marca(25,100,"#30a46c")}],
+    livre:["Tiro livre: cobrado no local da falta; se for dentro dos 9 m, a cobrança vai para a linha tracejada.",()=>{marca(340,60,"#f2994a");el("line",{x1:340,y1:60,x2:315,y2:70,stroke:"#f2994a","stroke-width":1.5,"stroke-dasharray":"3 2"},z);marca(315,70,"#f2994a")}],
+    sete:["Tiro de 7 metros: um contra o goleiro, cobrado na marca dos 7 m.",()=>{marca(330,100,"#e5484d");el("line",{x1:330,y1:100,x2:398,y2:93,stroke:"#f2994a","stroke-width":1.5,"stroke-dasharray":"4 3",class:"draw"},z)}]
+  };
+  const quem={saida:["C",186,100],lateral:["PE",260,-14],meta:["GO",22,100],livre:["AE",302,74],sete:["P",318,100]};
+  document.querySelectorAll("#tabCob tbody tr").forEach(tr=>{
+    const f=()=>{z.innerHTML="";cap.textContent=info[tr.dataset.k][0];info[tr.dataset.k][1]();{const q=quem[tr.dataset.k],E=window.ELENCO;fotoNode(z,E.esc[q[0]],q[1],q[2],q[0]==="GO"?"#30a46c":"#2f80ed",svg);}document.querySelectorAll("#tabCob tr").forEach(x=>x.style.background="");tr.style.background="#1e3a5a";};
+    tr.onmouseenter=f;tr.onclick=f;
+  });
+}
+
+/* ---------- SEÇÃO 6: 2 MINUTOS ---------- */
+let t2;
+function play2min(){clearInterval(t2);let s=120;const r=document.getElementById("rel2");
+  t2=setInterval(()=>{s=s<=0?120:s-2;r.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");},60);}
+
+/* ---------- SEÇÃO 7: POSIÇÕES ---------- */
+let scPos;
+const POS_AT=[["GK",394,100,"gk","1","Goleiro","Defende o gol e pode usar qualquer parte do corpo na área."],
+  ["PE",358,8,"azul","2","Ponta esquerda","Joga aberto na lateral, finaliza de ângulos fechados."],
+  ["AE",268,48,"azul","3","Armador esquerdo","Arremessos de longe e passes para o centro."],
+  ["AC",250,100,"azul","4","Armador central","Organiza o ataque, como um “cérebro” da equipe."],
+  ["AD",268,152,"azul","5","Armador direito","Arremessos de longe e passes para a ponta direita."],
+  ["PD",358,192,"azul","6","Ponta direita","Joga aberto na lateral, rápida no contra-ataque."],
+  ["PV",336,100,"azul","7","Pivô","Joga entre os defensores, perto dos 6 m, abrindo espaços."]];
+const POS_DF=[["GK",394,100,"gk","GL","Goleiro","Última barreira da defesa."],
+  ["d1",380,22,"verm","1","Defensor de ponta (esq.)","Marca a ponta adversária."],
+  ["d2",334,52,"verm","2","Defensor nº 2 (esq.)","Marca o armador lateral."],
+  ["d3",326,84,"verm","3","Defensor central","Protege o centro e marca o pivô."],
+  ["d4",326,116,"verm","3","Defensor central","Protege o centro e marca o pivô."],
+  ["d5",334,148,"verm","2","Defensor nº 2 (dir.)","Marca o armador lateral."],
+  ["d6",380,178,"verm","1","Defensor de ponta (dir.)","Marca a ponta adversária."]];
+function initPos(){
+  scPos=new Scene(document.getElementById("svgPos"),null);scPos.fotosTime="all";
+  const render=(L)=>{
+    scPos.setup({players:L.map(r=>r.slice(0,5))});
+    const tb=document.querySelector("#tabPos tbody");tb.innerHTML="";
+    L.forEach(r=>{
+      const tr=document.createElement("tr");tr.innerHTML=`<td><b>${r[4]}</b></td><td><b>${r[5]}</b><br><small style="color:var(--mut)">${r[6]}</small></td>`;
+      const on=()=>{Object.values(scPos.p).forEach(p=>p.g.classList.remove("hl"));scPos.p[r[0]].g.classList.add("hl");};
+      tr.onmouseenter=on;tr.onclick=on;tb.appendChild(tr);
+    });
+  };
+  render(POS_AT);
+  document.querySelectorAll("#btnPosModo button").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("#btnPosModo button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+    render(b.dataset.m==="at"?POS_AT:POS_DF);
+  });
+}
+
+/* ---------- SEÇÃO 8: PASSIVO ---------- */
+let scPas;
+function initPas(){scPas=new Scene(document.getElementById("svgPas"),document.getElementById("capPas"));}
+function playPas(){
+  const ref=document.getElementById("refPas"),cont=document.getElementById("contPas");
+  const c=n=>()=>{cont.textContent=`Passes: ${n} / 4`;};
+  scPas.run({players:basePlayers(),ball:"AC",steps:[
+    {c:"A equipe troca passes sem atacar o gol.",b:"AE",d:1100,fx:()=>{ref.classList.remove("show");cont.textContent="Passes: 0 / 4";}},
+    {b:"AC",d:1000},
+    {c:"O árbitro levanta o braço: aviso de jogo passivo!",d:1600,fx:()=>ref.classList.add("show")},
+    {c:"Passe 1",b:"AD",d:1000,fx:c(1)},
+    {c:"Passe 2",b:"AC",d:1000,fx:c(2)},
+    {c:"Passe 3",b:"AE",d:1000,fx:c(3)},
+    {c:"Passe 4: último passe permitido!",b:"PV",d:1100,fx:c(4)},
+    {c:"Finalizou dentro do limite. Se não finalizasse, a bola iria para o adversário.",m:{PV:[340,96]},b:[402,108],bd:500,d:1800,goal:true,gx:300,gy:30}
+  ]});
+}
+
+/* ---------- SEÇÃO 9: QUIZ ---------- */
+function initQuiz(){
+  const Q=[["Usar o tronco para bloquear a passagem",1],["Empurrar com as mãos",0],["Braços levantados para bloquear o arremesso",1],
+    ["Segurar a camisa do atacante",0],["Deslocamentos laterais acompanhando o atacante",1],["Agarrar o braço para impedir o arremesso",0],
+    ["Usar a mão aberta para jogar a bola",1],["Abraçar o adversário",0],["Contato frontal com os braços flexionados",1],["Bloquear por trás do adversário",0],
+    ["Defensor entrar na área de 6 m para defender",0]];
+  const box=document.getElementById("quiz"),pl=document.getElementById("placar");let pts=0,resp=0;
+  const upd=()=>pl.textContent=`${pts} acertos de ${resp}`;upd();
+  Q.forEach(([t,ok])=>{
+    const d=document.createElement("div");d.className="q";
+    d.innerHTML=`<div>${t}<span class="fb"></span></div><div class="op"><button class="sim">Pode</button><button class="nao">Não pode</button></div>`;
+    d.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+      if(d.dataset.r)return;d.dataset.r=1;resp++;
+      const certo=(b.classList.contains("sim")?1:0)===ok;if(certo)pts++;
+      d.classList.add(certo?"certo":"errado");
+      d.querySelector(".fb").textContent=(certo?"Acertou! ":"Errou. ")+(ok?"Isso é permitido.":"Isso é falta.");upd();
+    });
+    box.appendChild(d);
+  });
+}
+
+/* ---------- SEÇÃO 10: SISTEMAS DEFENSIVOS ---------- */
+let scDef;
+const SIS={
+  "6:0":{p:DEF60,t:"<b>Defesa 6:0</b><br>Seis jogadores próximos à linha dos 6 metros. Defesa fechada que protege a área do gol. Indicada contra adversários muito fortes."},
+  "5:1":{p:{d1:[380,22],d2:[334,54],d3:[330,100],d5:[334,146],d6:[380,178],d4:[284,100]},t:"<b>Defesa 5:1</b><br>Cinco jogadores atrás e um avançado pressionando o armador central adversário. Boa contra um armador perigoso."},
+  "4:2":{p:{d1:[376,20],d3:[332,84],d4:[332,116],d6:[376,180],d2:[290,60],d5:[290,140]},t:"<b>Defesa 4:2</b><br>Quatro jogadores próximos da área e dois avançados dificultando os passes. Boa contra equipes que trocam muitos passes."},
+  "3:2:1":{p:{d2:[334,56],d3:[330,100],d5:[334,144],d1:[302,32],d6:[302,168],d4:[280,100]},t:"<b>Defesa 3:2:1</b><br>Defesa mais avançada, em três linhas, com muita pressão sobre os jogadores de ataque."}
+};
+function initDef(){
+  scDef=new Scene(document.getElementById("svgDef"),null);scDef.fotosTime="verm";
+  scDef.setup({players:basePlayers(),ball:"AC"});
+  const box=document.getElementById("btnDef");
+  Object.keys(SIS).forEach((k,i)=>{
+    const b=document.createElement("button");b.textContent="Defesa "+k;
+    b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+      for(const id in SIS[k].p)scDef.move(id,SIS[k].p[id],1100);document.getElementById("txtDef").innerHTML=SIS[k].t;};
+    box.appendChild(b);if(i===0)b.click();
+  });
+}
+let defAuto;
+function playDef(){
+  clearInterval(defAuto);let i=0;const bs=[...document.querySelectorAll("#btnDef button")];
+  defAuto=setInterval(()=>{if(document.querySelector("section.on").dataset.t!=="Sistemas defensivos")return;},1000);
+}
+
+/* ---------- SEÇÃO 11: ATAQUE ---------- */
+let scAtq;
+const JOG={
+  "Contra-ataque":{view:"-20 -22 440 248",def:{
+    players:[["GKa",10,100,"gk","GL"],["PE",130,25,"azul","PE"],["PD",130,175,"azul","PD"],["r1",80,60,"verm","1"],["r2",95,100,"verm","2"],["r3",80,140,"verm","3"],["GK",392,100,"gk","GL"]],
+    ball:[70,100],steps:[
+      {c:"O adversário arremessa e o goleiro defende: bola recuperada!",b:"GKa",bd:500,d:1200},
+      {c:"A ponta dispara para o ataque antes da defesa voltar.",m:{PE:[300,45],PD:[260,170],r1:[150,65],r2:[150,100],r3:[140,140]},d:1500},
+      {c:"Passe longo e rápido do goleiro.",b:"PE",bd:700,d:900},
+      {c:"A ponta avança sozinha contra o goleiro.",m:{PE:[345,70],r1:[200,70],r2:[200,100]},d:900},
+      {c:"Arremesso e GOL! Ataque rápido antes da defesa se organizar.",b:[402,94],bd:400,d:1800,goal:true,gx:300,gy:30}]}},
+  "Cruzamento":{def:{players:basePlayers(),ball:"AC",steps:[
+      {c:"O armador central (AC) avança na diagonal com a bola.",m:{AC:[288,128]},d:1100},
+      {c:"O armador direito (AD) cruza por trás dele, trocando de lado.",m:{AD:[282,88],AC:[296,140]},d:1100},
+      {c:"Passe curto para o AD: a defesa fica confusa.",b:"AD",d:800,m:{d4:[322,128],d5:[334,152]}},
+      {c:"O AD arremessa pelo espaço aberto.",m:{AD:[300,84]},d:600},
+      {b:[402,92],bd:400,d:1700,goal:true,c:"GOL! O cruzamento confundiu a marcação."}]}},
+  "Infiltração":{def:{players:basePlayers(),ball:"AC",steps:[
+      {c:"O armador central procura espaço entre os defensores.",m:{AC:[290,104]},d:1000},
+      {c:"Dribla e entra no espaço entre os defensores 3 e 4.",m:{AC:[322,100],d3:[322,88],d4:[322,112]},d:1000},
+      {c:"Salta e arremessa antes de cair na área.",m:{AC:[338,100]},d:500,fx:s=>s.p.AC.g.classList.add("jump")},
+      {b:[402,106],bd:400,d:1800,goal:true,c:"GOL de infiltração!",fx:s=>setTimeout(()=>s.p.AC.g.classList.remove("jump"),400)}]}},
+  "Jogada com pivô":{def:{players:basePlayers(),ball:"AE",steps:[
+      {c:"A bola circula entre os armadores.",b:"AC",d:900},
+      {c:"O pivô se posiciona entre os defensores, perto dos 6 m.",m:{PV:[333,96],d3:[324,80],d4:[324,112]},d:1000},
+      {c:"Passe para o pivô.",b:"PV",d:800},
+      {c:"O pivô gira e arremessa de perto do gol.",m:{PV:[338,100]},d:500},
+      {b:[402,90],bd:350,d:1800,goal:true,c:"GOL do pivô!"}]}},
+  "Longa distância":{def:{players:basePlayers(),ball:"AC",steps:[
+      {c:"Defesa fechada nos 6 m. A bola vai para o armador esquerdo.",b:"AE",d:1000},
+      {c:"O armador esquerdo avança até perto dos 9 m.",m:{AE:[290,60]},d:900},
+      {c:"Salta e arremessa por cima da defesa.",d:600,fx:s=>s.p.AE.g.classList.add("jump")},
+      {b:[402,110],bd:550,d:1800,goal:true,c:"GOL de longa distância!",fx:s=>setTimeout(()=>s.p.AE.g.classList.remove("jump"),500)}]}},
+  "Jogada pelas pontas":{def:{players:basePlayers(),ball:"AE",steps:[
+      {c:"A bola circula para o lado direito.",b:"AC",d:800},
+      {b:"AD",d:800,m:{d5:[330,140]}},
+      {c:"A defesa fecha o centro e a ponta direita fica livre.",b:"PD",d:900},
+      {c:"A ponta salta para dentro da área pelo ar.",m:{PD:[370,162]},d:700,fx:s=>s.p.PD.g.classList.add("jump")},
+      {c:"Arremessa antes de tocar o chão: GOL!",b:[402,110],bd:350,d:1800,goal:true,gx:300,gy:30,fx:s=>setTimeout(()=>s.p.PD.g.classList.remove("jump"),400)}]}}
+};
+let atqAtual="Contra-ataque";
+function initAtq(){
+  scAtq=new Scene(document.getElementById("svgAtq"),document.getElementById("capAtq"));
+  const box=document.getElementById("btnAtq");
+  Object.keys(JOG).forEach((k,i)=>{
+    const b=document.createElement("button");b.textContent=k;if(i===0)b.classList.add("on");
+    b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");atqAtual=k;playAtq();};
+    box.appendChild(b);
+  });
+}
+function playAtq(){
+  const j=JOG[atqAtual];document.getElementById("svgAtq").setAttribute("viewBox",j.view||"175 -15 240 230");
+  scAtq.run(j.def);
+}
+
+/* ---------- RESUMO ---------- */
+function initResumo(){
+  const R=[["60 min","Partida adulta (2 × 30)"],["10 min","Intervalo"],["3 s","Segurar a bola"],["3 passos","Caminhar com a bola"],["4 passes","Após aviso de passivo"],["2 min","Exclusão"],["7","Jogadores em quadra"],["3 exclusões","= cartão vermelho"]];
+  const g=document.getElementById("resumo");
+  R.forEach(([a,b],i)=>{const d=document.createElement("div");d.className="card";d.style.animation=`entra .5s ${i*.08}s both`;d.innerHTML=`<b class="big">${a}</b>${b}`;g.appendChild(d);});
+}
+
+/* ---------- NAVEGAÇÃO ---------- */
+const secs=[...document.querySelectorAll("section")];
+const nav=document.getElementById("nav");
+const onShow={"Jogadores e tempo":playSub,"Com a bola":playBola,"Área do goleiro":playArea,"Punições":play2min,"Jogo passivo":playPas,"Jogadas de ataque":playAtq};
+let atual=0;
+function mostra(i){
+  atual=i;
+  [scSub,scBola,scArea,scPas,scAtq,...(window.extraScenes||[])].forEach(s=>s&&s.stop());
+  clearInterval(relTimer);clearInterval(ringT);clearInterval(t2);
+  secs.forEach((s,k)=>s.classList.toggle("on",k===i));
+  nav.querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===i));
+  nav.children[i].scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+  document.getElementById("prev").disabled=i===0;document.getElementById("next").disabled=i===secs.length-1;
+  const f=onShow[secs[i].dataset.t];if(f)f();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+secs.forEach((s,i)=>{const b=document.createElement("button");b.textContent=(i+1)+". "+s.dataset.t;b.onclick=()=>mostra(i);nav.appendChild(b);});
+document.getElementById("prev").onclick=()=>mostra(Math.max(0,atual-1));
+document.getElementById("next").onclick=()=>mostra(Math.min(secs.length-1,atual+1));
+
+initQuadra();initSub();initBola();initArea();initCob();initPos();initPas();initDef();initAtq();initResumo();
+mostra(0);
+</script>
+<script>
+/* ---------- PLANO TÁTICO A B C D ---------- */
+(function(){
+const D6=DEF60, red=()=>Object.keys(D6).map((k,i)=>[k,...D6[k],"verm",""+(i+1)]);
+const meia=(extra)=>[...extra,...red(),["GK",394,100,"gk","GL"]];
+const A33=[["PE",358,8,"azul","PE"],["AE",268,48,"azul","AE"],["C",250,100,"azul","C"],["AD",268,152,"azul","AD"],["PD",358,192,"azul","PD"],["P",336,100,"azul","P"]];
+const MEIA="175 -15 240 230",CHEIA="-20 -22 440 248";
+const J={
+ A1:{plano:"A",cor:"#2f80ed",nome:"A1 Cruzamento duplo",view:MEIA,
+  info:"<b style='color:#2f80ed'>PLANO A: Ataque organizado 3:3</b><br><small>Plano principal</small><p><b>Objetivo:</b> controlar a posse, movimentar os defensores e criar chances de arremesso.</p><ul class='lista'><li>O central organiza a jogada</li><li>A bola circula entre os armadores</li><li>Pontas mantêm amplitude nas laterais</li><li>Pivô se movimenta entre os defensores</li><li>Armadores fazem cruzamentos</li><li>O jogador livre finaliza</li></ul><p><b>Quando usar:</b> contra defesa 6:0, para organizar o ataque e procurar espaços.</p>",
+  def:{players:meia(A33),ball:"C",steps:[
+   {c:"Plano A: 3 armadores atrás, 2 pontas e 1 pivô na frente. O central organiza.",d:1600},
+   {c:"Central passa para o armador esquerdo.",b:"AE",d:1000},
+   {c:"Armador esquerdo cruza com o central.",m:{AE:[272,92],C:[262,52]},d:1200},
+   {c:"Pivô abre espaço com bloqueio legal.",m:{P:[332,118],d4:[322,130],d3:[324,86]},d:1100},
+   {c:"Armador direito movimenta-se para receber.",m:{AD:[292,122]},b:"AD",d:1100},
+   {c:"Finalização pelo centro!",m:{AD:[306,112]},d:600},
+   {c:"GOL! O cruzamento duplo abriu a defesa.",b:[402,94],bd:400,d:1800,goal:true,gx:300,gy:30}]}},
+ B1:{plano:"B",cor:"#30a46c",nome:"B1 Dois pivôs cruzados",view:MEIA,
+  info:"<b style='color:#30a46c'>PLANO B: Ataque com dois pivôs (2:4)</b><br><small>Plano alternativo</small><p><b>Objetivo:</b> aumentar a presença perto dos 6 m e dificultar a marcação.</p><ul class='lista'><li>Dois jogadores como armadores</li><li>Dois jogadores como pivôs</li><li>Pontas abertos</li><li>Armadores movimentam a bola</li><li>Pivôs buscam espaços e fazem bloqueios legais</li><li>O armador escolhe: infiltrar, arremessar ou passar ao pivô</li></ul><p><b>Quando usar:</b> defesa 6:0 muito fechada, pivôs fortes, armadores com dificuldade para infiltrar.</p>",
+  def:{players:meia([["PE",358,8,"azul","PE"],["AE",262,72,"azul","AE"],["C",262,128,"azul","C"],["PD",358,192,"azul","PD"],["P1",334,90,"azul","P1"],["P2",334,110,"azul","P2"]]),ball:"C",steps:[
+   {c:"Plano B: dois armadores atrás e quatro na linha (2 pontas e 2 pivôs).",d:1600},
+   {c:"Pivô 1 desloca-se para a esquerda. Pivô 2 desloca-se para a direita.",m:{P1:[334,62],P2:[334,138],d2:[330,56],d5:[330,144]},d:1200},
+   {c:"Central passa para o armador.",b:"AE",d:1000},
+   {c:"Pivô 2 corta para o centro e recebe em movimento.",m:{P2:[336,104],d4:[322,124]},b:"P2",d:1200},
+   {c:"Finalização próxima ao gol: GOL!",b:[402,104],bd:350,d:1800,goal:true,gx:300,gy:30}]}},
+ C1:{plano:"C",cor:"#f2994a",nome:"C1 Contra-ataque de três",view:CHEIA,
+  info:"<b style='color:#f2994a'>PLANO C: Ataque rápido e contra-ataque</b><br><small>Plano de velocidade</small><p><b>Objetivo:</b> atacar antes que a defesa adversária se organize.</p><ul class='lista'><li>Goleiro defende ou alguém recupera a bola</li><li>Transição ofensiva imediata</li><li>Pontas correm pelos corredores laterais</li><li>Central acompanha pelo meio</li><li>Goleiro ou defensor faz o passe de saída</li><li>Finalização rápida</li></ul><p><b>Quando usar:</b> adversário demora a voltar, equipe veloz, depois de uma defesa do goleiro.</p>",
+  def:{players:[["GKa",10,100,"gk","GL"],["PE",115,30,"azul","PE"],["C",105,100,"azul","C"],["PD",115,170,"azul","PD"],["AE",75,65,"azul","AE"],["AD",75,135,"azul","AD"],["r1",95,80,"verm","1"],["r2",95,120,"verm","2"],["r3",70,40,"verm","3"],["GK",392,100,"gk","GL"]],ball:[60,95],steps:[
+   {c:"O goleiro defende: bola recuperada!",b:"GKa",bd:500,d:1200},
+   {c:"Pontas correm pelos corredores laterais. Central avança pelo meio.",m:{PE:[290,28],PD:[290,172],C:[240,100],r1:[180,85],r2:[185,118],r3:[150,50]},d:1500},
+   {c:"Passe de saída para o central.",b:"C",bd:700,d:1000},
+   {c:"O central observa quem está livre.",m:{C:[290,100],PE:[345,38],PD:[345,162],r1:[300,92],r2:[300,112]},d:1100},
+   {c:"Passe para a ponta direita, que está livre.",b:"PD",d:800},
+   {c:"Finalização rápida: GOL!",b:[402,106],bd:400,d:1800,goal:true,gx:300,gy:30}]}},
+ C2:{plano:"C",cor:"#f2994a",nome:"C2 Segunda onda",view:MEIA,
+  info:"<b style='color:#f2994a'>C2: Segunda onda</b><p>Se o primeiro contra-ataque não terminar em gol, os <b>armadores chegam para apoiar</b> e organizar a segunda onda ofensiva, antes que a defesa se arrume por completo.</p>",
+  def:{players:[["PE",350,22,"azul","PE"],["C",300,100,"azul","C"],["PD",350,178,"azul","PD"],["AE",200,60,"azul","AE"],["AD",200,140,"azul","AD"],["r1",330,60,"verm","1"],["r2",326,100,"verm","2"],["r3",330,140,"verm","3"],["r4",230,80,"verm","4"],["r5",225,125,"verm","5"],["GK",394,100,"gk","GL"]],ball:"C",steps:[
+   {c:"O primeiro contra-ataque foi bloqueado: três defensores voltaram.",d:1500},
+   {c:"Os armadores chegam correndo para a segunda onda.",m:{AE:[280,62],AD:[280,138],r4:[300,75],r5:[300,128]},d:1400},
+   {c:"O central passa para o armador esquerdo.",b:"AE",d:900},
+   {c:"A bola circula rápido para o armador direito.",b:"AD",d:900},
+   {c:"Arremesso antes de a defesa se organizar: GOL!",m:{AD:[296,132]},b:[402,108],bd:450,d:1800,goal:true,gx:300,gy:30}]}},
+ D1:{plano:"D",cor:"#e5484d",nome:"D1 Sete jogadores de linha",view:CHEIA,
+  info:"<b style='color:#e5484d'>PLANO D: Ataque especial</b><br><small>Plano de emergência</small><p><b>D1:</b> o goleiro sai e entra um jogador de linha. Ficam <b>7 atacantes</b>: dois pontas, dois armadores, um central e dois pivôs.</p><p>Superioridade numérica no ataque, mas o <b>gol fica vazio</b>.</p><div class='pt-aviso'>Exige substituição regular do goleiro e controle do risco de sofrer gol em uma recuperação adversária.</div>",
+  def:{players:[["GKa",10,100,"gk","GL"],["N7",215,-14,"azul","7"],["PE",358,8,"azul","PE"],["AE",268,48,"azul","AE"],["C",250,100,"azul","C"],["AD",268,152,"azul","AD"],["PD",358,192,"azul","PD"],["P",336,100,"azul","P"],...red(),["GK",394,100,"gk","GL"]],ball:"C",steps:[
+   {c:"A equipe precisa do gol: o goleiro sai pela zona de substituição.",m:{GKa:[185,-14]},d:1800},
+   {c:"Entra um jogador de linha: agora são 7 atacantes.",m:{N7:[334,72],P:[334,124]},d:1500},
+   {c:"Atenção: o gol fica vazio!",d:1300,flash:["GOL VAZIO","#e5484d",60,60]},
+   {c:"Superioridade numérica: 7 contra 6.",b:"AE",d:900,fx:s=>s.flash.classList.remove("show")},
+   {b:"N7",d:900,m:{d2:[338,60]},c:"Passe para o pivô extra, que fica livre."},
+   {c:"GOL!",b:[402,90],bd:350,d:1800,goal:true,gx:300,gy:30}]}},
+ D2:{plano:"D",cor:"#e5484d",nome:"D2 Ataque final",view:MEIA,
+  info:"<b style='color:#e5484d'>D2: Ataque final com cruzamento e pivô</b><ol style='margin:8px 0 8px 18px'><li>Central apresenta o sinal visual combinado</li><li>Armadores fazem o cruzamento</li><li>Pivôs abrem espaço</li><li>Um ponta entra para finalizar</li><li>O jogador livre arremessa</li></ol><p><b>Quando usar:</b> poucos minutos restantes, equipe perdendo, necessidade de superioridade, adversário com dificuldade contra ataque organizado.</p>",
+  def:{players:meia([["PE",358,8,"azul","PE"],["AE",268,48,"azul","AE"],["C",250,100,"azul","C"],["AD",268,152,"azul","AD"],["PD",358,192,"azul","PD"],["P",336,90,"azul","P1"],["P2",336,112,"azul","P2"]]),ball:"C",steps:[
+   {c:"O central mostra o sinal visual combinado: dois braços levantados.",d:1700,flash:["🙌 D","#f6d24a",250,70]},
+   {c:"Os armadores fazem o cruzamento.",m:{C:[270,70],AE:[256,104]},b:"AE",d:1200,fx:s=>s.flash.classList.remove("show")},
+   {c:"Os pivôs se movimentam e abrem espaço.",m:{P:[334,74],P2:[334,128],d2:[326,64],d4:[320,130]},d:1200},
+   {c:"A ponta esquerda entra na diagonal para finalizar.",m:{PE:[336,48]},b:"PE",d:1100},
+   {c:"Jogador livre arremessa: GOL!",b:[402,92],bd:350,d:1800,goal:true,gx:300,gy:30}]}}
+};
+const sc=new Scene(document.getElementById("svgPT"),document.getElementById("capPT"));
+let atual="A1";
+function play(){const j=J[atual];document.getElementById("svgPT").setAttribute("viewBox",j.view);document.getElementById("ptInfo").innerHTML=j.info;sc.run(j.def);}
+const box=document.getElementById("ptBtns");
+Object.keys(J).forEach((k,i)=>{const b=document.createElement("button");b.textContent=J[k].nome;b.style.borderLeft="5px solid "+J[k].cor;if(i===0)b.classList.add("on");
+  b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");atual=k;play();};box.appendChild(b);});
+let faseT;
+onShow["Plano tático A B C D"]=()=>{play();clearInterval(faseT);const fs=[...document.querySelectorAll("#ptFases .pt-fase")];let t0=performance.now();
+  faseT=setInterval(()=>{if(!document.querySelector('section.on[data-t="Plano tático A B C D"]')){clearInterval(faseT);sc.stop();return;}const k=Math.floor(((performance.now()-t0)%12000)/3000);fs.forEach((f,i)=>f.classList.toggle("ativa",i===k));},200);};
+const mk=document.querySelector(".pt-linha .mk");
+})();
+</script>
+<script>
+/* ---------- PLANO DE JOGO ---------- */
+(function(){
+const svg=document.getElementById("svgPJ"),sc=new Scene(svg,document.getElementById("capPJ"));
+window.extraScenes=(window.extraScenes||[]);window.extraScenes.push(sc);
+const clk=document.getElementById("pjClock"),leg=document.getElementById("pjLeg");
+const LDEF='<span><i class="dot" style="background:#e5484d"></i>Nossa defesa</span><span><i class="dot" style="background:#2f80ed"></i>Adversário</span>';
+const LATQ='<span><i class="dot" style="background:#2f80ed"></i>Nosso ataque</span><span><i class="dot" style="background:#e5484d"></i>Adversário</span>';
+const espalhada={d1:[330,40],d2:[300,70],d3:[290,100],d4:[300,130],d5:[330,160],d6:[350,190]};
+const hl=(id,on=true)=>s=>s.p[id].g.classList.toggle("hl",on);
+const S={
+ s60:{leg:LDEF,def:{players:basePlayers(espalhada),ball:"AC",steps:[
+   {c:"O adversário é muito forte: nossa defesa recua.",d:1200},
+   {c:"Defesa 6:0: todos fechados perto da linha dos 6 metros.",m:DEF60,d:1400},
+   {c:"O adversário circula a bola sem encontrar espaço.",b:"AE",d:900},
+   {b:"AC",d:800},{b:"AD",d:800},
+   {c:"Arremesso de longe... bloqueado pela defesa fechada!",m:{AD:[288,140],d5:[328,140]},b:"d5",d:900,flash:["✋","#f6d24a",330,120]},
+   {c:"Bola rebatida: a área está protegida.",b:[300,175],d:1500,fx:s=>setTimeout(()=>s.flash.classList.remove("show"),300)}]}},
+ s51:{leg:LDEF,def:{players:basePlayers(),ball:"AE",steps:[
+   {c:"O armador central adversário (AC) é perigoso.",b:"AC",d:1400,fx:hl("AC")},
+   {c:"Defesa 5:1: um defensor sai para pressionar o armador.",m:SIS["5:1"].p,d:1400},
+   {c:"O defensor 4 marca o AC de perto.",m:{d4:[268,100]},d:1000},
+   {c:"Sem espaço, o AC precisa passar a bola para trás.",m:{AC:[238,100]},b:"AE",d:1100},
+   {c:"O armador perigoso ficou fora do jogo!",m:{AC:[245,92],d4:[262,96]},d:1600,fx:hl("AC",false)}]}},
+ s42:{leg:LDEF,def:{players:basePlayers(),ball:"AC",steps:[
+   {c:"O adversário troca muitos passes.",b:"AE",d:900},{b:"AC",d:800},
+   {c:"Defesa 4:2: dois defensores avançam para dificultar os passes.",m:SIS["4:2"].p,d:1400},
+   {c:"O AC tenta passar para o AD...",b:[279,128],bd:600,d:700},
+   {c:"INTERCEPTAÇÃO! O defensor 5 rouba a bola.",m:{d5:[279,128]},b:"d5",d:900,flash:["ROUBOU!","#f6d24a",300,40]},
+   {c:"Bola recuperada: hora do contra-ataque!",m:{d5:[230,140]},d:1500,fx:s=>setTimeout(()=>s.flash.classList.remove("show"),800)}]}},
+ sCA:{leg:LATQ,view:"-20 -22 440 248",def:JOG["Contra-ataque"].def},
+ sCP:{leg:LATQ,def:{players:basePlayers(),ball:"AC",steps:[
+   {c:"Defesa adversária fechada perto dos 6 metros.",d:1200},
+   {c:"Cruzamento: o AC avança e o AD cruza por trás.",m:{AC:[288,128],AD:[282,90]},d:1200},
+   {c:"A defesa se desloca para acompanhar.",m:{AC:[296,140],d4:[322,128],d5:[340,150]},b:"AD",d:1000},
+   {c:"O pivô se posiciona entre os defensores.",m:{PV:[333,98],d3:[322,82]},d:900},
+   {c:"Passe para o pivô.",b:"PV",d:800},
+   {c:"Pivô gira e arremessa: GOL!",m:{PV:[338,100]},b:[402,92],bd:400,d:1800,goal:true,gx:300,gy:30}]}},
+ sFim:{leg:LATQ,def:{players:basePlayers(),ball:"AE",steps:[
+   {c:"Faltam poucos segundos. Sem pressa errada: ataque organizado.",d:1300,fx:()=>{clk.style.display="";clk.textContent="⏱ 0:10";}},
+   {c:"Passes rápidos e seguros.",b:"AC",d:900,fx:()=>clk.textContent="⏱ 0:08"},
+   {b:"AD",d:900,fx:()=>clk.textContent="⏱ 0:06",m:{d5:[340,150],d4:[326,128]}},
+   {c:"A ponta direita fica livre.",b:"PD",d:900,fx:()=>clk.textContent="⏱ 0:04"},
+   {c:"Salta para dentro da área pelo ar...",m:{PD:[370,165]},d:700,fx:s=>{clk.textContent="⏱ 0:02";s.p.PD.g.classList.add("jump");}},
+   {c:"...e arremessa antes do fim: GOL!",b:[402,108],bd:350,d:2000,goal:true,gx:300,gy:30,fx:s=>{clk.textContent="⏱ 0:00";setTimeout(()=>s.p.PD.g.classList.remove("jump"),400);}}]}}
+};
+const rows=[...document.querySelectorAll("#tabPJ tbody tr")],sts=[...document.querySelectorAll("#pjTL .pj-st")];
+let cur="s60";
+function play(k){
+  cur=k;const s=S[k];sc.fotosTime=s.leg===LDEF?"verm":"azul";clk.style.display="none";
+  svg.setAttribute("viewBox",s.view||"175 -15 240 230");leg.innerHTML=s.leg;
+  rows.forEach(r=>r.classList.toggle("on",r.dataset.k===k));
+  sc.run(s.def);
+}
+rows.forEach(r=>r.onclick=()=>play(r.dataset.k));
+let tlI=0,tlT,durT;
+sts.forEach((st,i)=>st.onclick=()=>{tlI=i;marca();play(st.dataset.k);document.getElementById("pjStage").scrollIntoView({behavior:"smooth",block:"center"});});
+function marca(){sts.forEach((s,i)=>s.classList.toggle("on",i===tlI));}
+const cards=[...document.querySelectorAll("#pjDur .card")];let dI=0;
+onShow["Plano de jogo"]=()=>{
+  play(cur);clearInterval(tlT);clearInterval(durT);marca();
+  tlT=setInterval(()=>{if(!document.querySelector('section.on[data-t="Plano de jogo"]')){clearInterval(tlT);clearInterval(durT);return;}tlI=(tlI+1)%sts.length;marca();},3500);
+  durT=setInterval(()=>{cards.forEach((c,i)=>c.classList.toggle("on",i===dI));dI=(dI+1)%cards.length;},1400);
+};
+})();
+</script>
+<script>
+/* ---------- QUADRO TÁTICO: JOGADAS A a L ---------- */
+(function(){
+const $=id=>document.getElementById(id);
+const E=window.ELENCO,FOTOS=E.FOTOS,ATL=E.ATL;
+const SLOTS=["GO","PE","AE","C","AD","PD","P"];
+const NOMESLOT={GO:"Goleira",PE:"Ponta esquerda",AE:"Armadora esquerda",C:"Central",AD:"Armadora direita",PD:"Ponta direita",P:"Pivô"};
+const esc=E.esc,banco=E.banco;
+const pri=i=>ATL[i].nome.split(" ")[0];
+/* posições base */
+const BASE={GO:[14,100],PE:[358,8],AE:[268,48],C:[250,100],AD:[268,152],PD:[358,192],P:[336,100]};
+const DEF=()=>Object.keys(DEF60).map((k,i)=>[k,...DEF60[k],"verm",""+(i+1)]);
+const MEIA="175 -15 240 230",CHEIA="-20 -22 440 248";
+function time(pos,extra=[]){const L=SLOTS.map(s=>[s,...(pos&&pos[s]||BASE[s]),s==="GO"?"gk":"azul",s]);return[...L,...extra];}
+const meia=(pos)=>[...time(pos),...DEF(),["GK",394,100,"gk","GL"]];
+const g=(x=300,y=30)=>({goal:true,gx:x,gy:y});
+const JOG=[
+ {l:"A",nome:"Ataque organizado 3:3",obj:"Controlar o jogo",view:MEIA,quando:"Jogo equilibrado ou quando é preciso controlar a partida.",
+  def:{players:meia(),ball:"C",steps:[
+   {c:"Três armadoras atrás, pontas e pivô na frente: organização 3:3.",d:1600},
+   {c:"A central organiza e a bola circula entre as armadoras.",b:"AE",d:900},{b:"C",d:800},{b:"AD",d:800},
+   {c:"O pivô se movimenta entre as defensoras.",m:{P:[332,122],d4:[322,128]},d:1000},
+   {c:"A bola volta rápido para a armadora esquerda, que está livre.",b:"C",d:700},{b:"AE",d:700,m:{AE:[288,58]}},
+   {c:"Arremesso: GOL!",b:[402,92],bd:420,d:1800,...g()}]}},
+ {l:"B",nome:"Ataque 2:4 com dois pivôs",obj:"Romper defesa fechada",view:MEIA,quando:"Defesa 6:0 muito fechada ou pivôs fortes.",
+  def:{players:meia(),ball:"AE",steps:[
+   {c:"A central vira segunda pivô: ficam 2 armadoras e 4 na linha.",m:{C:[334,78],P:[334,122],AE:[262,74],AD:[262,126]},b:"AE",d:1600},
+   {c:"As pivôs se abrem para os lados e puxam as defensoras.",m:{C:[334,58],P:[334,142],d2:[328,52],d5:[328,148]},d:1200},
+   {c:"Armadora passa para a outra armadora.",b:"AD",d:900},
+   {c:"A pivô corta para o centro e recebe em movimento.",m:{P:[337,104]},b:"P",d:1100},
+   {c:"Finalização perto do gol: GOL!",b:[402,104],bd:350,d:1800,...g()}]}},
+ {l:"C",nome:"Contra-ataque direto",obj:"Marcar rapidamente",view:CHEIA,quando:"Depois de uma defesa da goleira ou bola recuperada.",
+  def:{players:[...time({GO:[12,100],PE:[110,28],AE:[80,60],C:[95,100],AD:[80,140],PD:[110,172],P:[60,100]}),["r1",90,80,"verm","1"],["r2",95,125,"verm","2"],["r3",60,40,"verm","3"],["GK",392,100,"gk","GL"]],ball:[55,95],steps:[
+   {c:"A goleira defende o arremesso: bola recuperada!",b:"GO",bd:450,d:1200},
+   {c:"A ponta esquerda dispara pelo corredor lateral.",m:{PE:[300,30],r1:[170,80],r2:[170,120],r3:[140,45]},d:1400},
+   {c:"Passe longo direto da goleira.",b:"PE",bd:750,d:1000},
+   {c:"A ponta avança sozinha.",m:{PE:[348,62]},d:800},
+   {c:"Arremesso rápido: GOL!",b:[402,94],bd:380,d:1800,...g()}]}},
+ {l:"D",nome:"Ataque com 7 jogadoras",obj:"Criar superioridade numérica",view:CHEIA,quando:"Equipe perdendo nos minutos finais.",aviso:"O gol fica vazio: risco de sofrer gol se perder a bola.",
+  def:{players:[...time(),["X",215,-14,"azul","X"],...DEF(),["GK",394,100,"gk","GL"]],ball:"C",steps:[
+   {c:"A goleira sai pela zona de substituição.",m:{GO:[186,-14]},d:1700},
+   {c:"Entra uma jogadora de linha: agora são 7 atacantes contra 6.",m:{X:[334,74],P:[334,124]},d:1500},
+   {c:"Atenção: o gol fica vazio!",d:1300,flash:["GOL VAZIO","#e5484d",60,60]},
+   {c:"A bola circula e a 7ª atacante fica livre.",b:"AE",d:900,fx:s=>s.flash.classList.remove("show")},
+   {b:"X",d:900,m:{d2:[340,58]}},
+   {c:"GOL com superioridade numérica!",b:[402,90],bd:350,d:1800,...g()}]}},
+ {l:"E",nome:"Cruzamento entre armadoras",obj:"Confundir a defesa",view:MEIA,quando:"Defesa que marca individualmente as armadoras.",
+  def:{players:meia(),ball:"C",steps:[
+   {c:"A central avança na diagonal com a bola.",m:{C:[288,128]},d:1100},
+   {c:"A armadora direita cruza por trás dela.",m:{AD:[282,90],C:[296,140]},d:1100},
+   {c:"Passe curto: a defesa se confunde.",b:"AD",m:{d4:[322,130],d5:[340,150]},d:900},
+   {c:"Arremesso pelo espaço aberto: GOL!",m:{AD:[300,86]},b:[402,92],bd:400,d:1800,...g()}]}},
+ {l:"F",nome:"Jogada com pivô",obj:"Criar espaço na defesa",view:MEIA,quando:"Pivô forte e defesa adiantada.",
+  def:{players:meia(),ball:"AE",steps:[
+   {c:"A bola circula entre as armadoras.",b:"C",d:900},
+   {c:"A pivô se posiciona entre as defensoras.",m:{P:[333,96],d3:[324,80],d4:[324,112]},d:1000},
+   {c:"Passe para a pivô.",b:"P",d:800},
+   {c:"A pivô gira e arremessa: GOL!",m:{P:[338,100]},b:[402,90],bd:350,d:1800,...g()}]}},
+ {l:"G",nome:"Ataque pelas pontas",obj:"Explorar laterais",view:MEIA,quando:"Defesa que fecha o centro.",
+  def:{players:meia(),ball:"AE",steps:[
+   {c:"A bola circula para o lado direito.",b:"C",d:800},{b:"AD",d:800,m:{d5:[328,140]}},
+   {c:"A defesa fecha o centro e a ponta direita fica livre.",b:"PD",d:900},
+   {c:"A ponta salta para dentro da área pelo ar...",m:{PD:[370,164]},d:700,fx:s=>s.p.PD.g.classList.add("jump")},
+   {c:"...e arremessa antes de tocar o chão: GOL!",b:[402,108],bd:350,d:1800,...g(),fx:s=>setTimeout(()=>s.p.PD.g.classList.remove("jump"),400)}]}},
+ {l:"H",nome:"Infiltração individual",obj:"Superar a defensora",view:MEIA,quando:"Armadora rápida e com bom drible.",
+  def:{players:meia(),ball:"C",steps:[
+   {c:"A central encara a defensora.",m:{C:[292,104]},d:1000},
+   {c:"Finta e dribla entre as defensoras 3 e 4.",m:{C:[322,100],d3:[322,86],d4:[322,114]},d:1000},
+   {c:"Salta e arremessa antes de cair na área.",m:{C:[338,100]},d:500,fx:s=>s.p.C.g.classList.add("jump")},
+   {c:"GOL de infiltração!",b:[402,106],bd:380,d:1800,...g(),fx:s=>setTimeout(()=>s.p.C.g.classList.remove("jump"),400)}]}},
+ {l:"I",nome:"Bloqueio ofensivo legal",obj:"Abrir espaço para arremesso",view:MEIA,quando:"Defensora que sai para marcar a armadora.",
+  def:{players:meia(),ball:"C",steps:[
+   {c:"A pivô se posiciona parada ao lado da defensora 2 (bloqueio sem empurrar).",m:{P:[316,62]},d:1300},
+   {c:"Passe para a armadora esquerda.",b:"AE",d:900},
+   {c:"A armadora usa o bloqueio e passa por dentro.",m:{AE:[300,78]},d:1000},
+   {c:"A defensora 2 fica presa atrás do bloqueio.",m:{d2:[322,52]},d:700},
+   {c:"Espaço aberto para o arremesso: GOL!",b:[402,96],bd:400,d:1800,...g()}]}},
+ {l:"J",nome:"Segunda onda de ataque",obj:"Aproveitar a continuidade",view:MEIA,quando:"Quando o contra-ataque é bloqueado.",
+  def:{players:[...time({PE:[350,22],C:[300,100],PD:[350,178],AE:[205,60],AD:[205,140],P:[220,100]}),["r1",330,60,"verm","1"],["r2",326,100,"verm","2"],["r3",330,140,"verm","3"],["r4",235,80,"verm","4"],["r5",230,125,"verm","5"],["GK",394,100,"gk","GL"]],ball:"C",steps:[
+   {c:"O primeiro contra-ataque foi bloqueado: três defensoras voltaram.",d:1500},
+   {c:"As armadoras chegam correndo: segunda onda!",m:{AE:[282,62],AD:[282,138],P:[300,92],r4:[302,76],r5:[302,128]},d:1400},
+   {c:"Passe para a armadora esquerda.",b:"AE",d:900},
+   {c:"A bola circula rápido para a armadora direita.",b:"AD",d:900},
+   {c:"Arremesso antes da defesa se organizar: GOL!",m:{AD:[296,132]},b:[402,108],bd:420,d:1800,...g()}]}},
+ {l:"K",nome:"Arremesso de longa distância",obj:"Superar defesa fechada",view:MEIA,quando:"Defesa recuada nos 6 metros.",
+  def:{players:meia(),ball:"C",steps:[
+   {c:"Defesa fechada perto dos 6 metros.",d:1200},
+   {c:"Passe para a armadora direita.",b:"AD",d:900},
+   {c:"Ela avança até perto dos 9 metros.",m:{AD:[290,140]},d:900},
+   {c:"Salta e arremessa por cima da defesa.",d:600,fx:s=>s.p.AD.g.classList.add("jump")},
+   {c:"GOL de longa distância!",b:[402,110],bd:520,d:1800,...g(),fx:s=>setTimeout(()=>s.p.AD.g.classList.remove("jump"),500)}]}},
+ {l:"L",nome:"Jogada de último minuto",obj:"Buscar gol decisivo",view:MEIA,quando:"Últimos segundos com o placar empatado ou perdendo por 1.",
+  def:{players:meia(),ball:"C",steps:[
+   {c:"Faltam 15 segundos. Calma: ataque organizado.",d:1300,fx:()=>clock("0:15")},
+   {c:"Cruzamento entre as armadoras.",m:{C:[270,70],AE:[256,104]},b:"AE",d:1100,fx:()=>clock("0:11")},
+   {c:"A pivô abre espaço.",m:{P:[332,120],d4:[322,130]},d:1000,fx:()=>clock("0:08")},
+   {c:"Passe para a armadora direita.",b:"AD",d:900,fx:()=>clock("0:05")},
+   {c:"Infiltra pelo espaço aberto...",m:{AD:[316,116]},d:900,fx:()=>clock("0:02")},
+   {c:"GOL no último segundo!",b:[402,100],bd:350,d:2000,...g(),fx:()=>clock("0:00")}]}}
+];
+function clock(t){const c=$("qtClock");c.style.display="";c.textContent="⏱ "+t;}
+
+/* cena com fotos */
+const svg=$("qtSvg");
+const sc=new Scene(svg,$("qtCap"));
+(window.extraScenes=window.extraScenes||[]).push(sc);
+let atual=0;
+function escala(def){const v=+$("qtVel").value;return Object.assign({},def,{steps:def.steps.map(s=>Object.assign({},s,{d:(s.d||1000)/v,bd:s.bd?s.bd/v:undefined,md:s.md?s.md/v:undefined}))});}
+function mostra(){
+  const j=JOG[atual];svg.setAttribute("viewBox",j.view);$("qtClock").style.display="none";
+  sc.stop();sc.setup(j.def);$("qtCap").innerHTML="Clique em ▶ Play para ver a jogada.";
+  $("qtInfo").innerHTML=`<span class="qt-info-l">${j.l}</span><b>${j.nome}</b><br><small style="color:var(--mut)">Objetivo: ${j.obj}</small><p style="clear:both;margin-top:10px"><b>Quando usar:</b> ${j.quando}</p>`+
+    (j.aviso?`<div class="pt-aviso">${j.aviso}</div>`:"")+`<ol style="margin:8px 0 0 18px;color:var(--mut);font-size:.9rem">${j.def.steps.filter(s=>s.c).map(s=>`<li>${s.c}</li>`).join("")}</ol>`;
+  $("qtPlanos").querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===atual));
+}
+JOG.forEach((j,i)=>{const b=document.createElement("button");b.innerHTML=`<b>${j.l}</b><span>${j.nome}<br><small style="color:var(--mut)">${j.obj}</small></span>`;
+  b.onclick=()=>{atual=i;mostra();tocar();};$("qtPlanos").appendChild(b);});
+function tocar(){$("qtClock").style.display="none";sc.run(escala(JOG[atual].def),$("qtLoop").checked);}
+$("qtPlay").onclick=tocar;
+$("qtStop").onclick=()=>{mostra();};
+$("qtVel").onchange=()=>tocar();
+
+/* elenco e trocas */
+let selQ=null,selB=null;
+function card(idx,onde,slot){
+  const a=ATL[idx],d=document.createElement("div");d.className="qt-at"+(a.gk?" gk":"");
+  d.innerHTML=`<img src="${FOTOS[a.f]}" alt="${a.nome}"><span class="n">${a.n}</span><b>${a.nome}</b><small>${onde==="q"?NOMESLOT[slot]:(a.gk?"Goleira":"Reserva")}</small>`;
+  d.onclick=()=>{
+    if(onde==="q"){selQ=selQ===slot?null:slot;}else{selB=selB===idx?null:idx;}
+    if(selQ!==null&&selB!==null){
+      const bi=banco.indexOf(selB),sai=esc[selQ];banco[bi]=sai;esc[selQ]=selB;
+      $("qtMsg").innerHTML=`🔄 Troca feita: <b>${ATL[selB].nome}</b> entra como ${NOMESLOT[selQ]} e <b>${ATL[sai].nome}</b> vai para o banco.`;
+      $("qtMsg").classList.add("ok");const nova=selQ;selQ=selB=null;elenco(nova);mostra();return;
+    }
+    elenco();
+  };
+  if((onde==="q"&&selQ===slot)||(onde==="b"&&selB===idx))d.classList.add("sel");
+  return d;
+}
+function elenco(anim){
+  const q=$("qtQuadra"),b=$("qtBanco");q.innerHTML="";b.innerHTML="";
+  SLOTS.forEach(s=>{const c=card(esc[s],"q",s);if(anim===s)c.classList.add("troca");q.appendChild(c);});
+  banco.forEach(i=>b.appendChild(card(i,"b")));
+}
+elenco();mostra();
+onShow["Quadro tático"]=()=>{mostra();};
+})();
+</script>
+<script>
+/* ---------- AO VIVO ---------- */
+(function(){
+const $=id=>document.getElementById(id),E=window.ELENCO;
+const NOS="FDSERJ/RJ",KEY="handebolAoVivo_v1";
+const JOGOS=[
+ {id:"r1",rod:"Rodada 1",dia:"28/11 · Sábado",hora:"12:00",casa:"FBDS/DF",fora:"FDSERJ/RJ"},
+ {id:"r2",rod:"Rodada 2",dia:"28/11 · Sábado",hora:"14:40",casa:"FDSESP/SP",fora:"FDSERJ/RJ"},
+ {id:"r3",rod:"Rodada 3",dia:"29/11 · Domingo",hora:"09:40",casa:"FDSERJ/RJ",fora:"FBDS/DF"},
+ {id:"r4",rod:"Rodada 4",dia:"29/11 · Domingo",hora:"12:20",casa:"FDSERJ/RJ",fora:"FDSESP/SP"}];
+const TIPOS=[["gol","⚽ Gol"],["falta","✋ Falta"],["am","🟨 Amarelo"],["vm","🟥 Vermelho"],["az","🟦 Azul"]];
+const NOME_T={gol:"Gol",falta:"Falta",am:"Cartão amarelo",vm:"Cartão vermelho",az:"Cartão azul"};
+const DUR=30*60;
+let DB={};try{DB=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+const grava=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}};
+let atual=DB._atual||"r1";
+function novo(){const st={};E.ATL.forEach((a,i)=>st[i]={gol:0,falta:0,am:0,vm:0,az:0});
+  return{per:1,base:0,ini:null,adv:0,st,log:[],esc:Object.assign({},E.esc),banco:E.banco.slice()};}
+const J=()=>DB[atual]||(DB[atual]=novo());
+const jogo=()=>JOGOS.find(j=>j.id===atual);
+const seg=g=>Math.min(DUR,g.base+(g.ini?Math.floor((Date.now()-g.ini)/1000):0));
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const golsNos=g=>Object.values(g.st).reduce((s,x)=>s+x.gol,0);
+const placar=id=>{const g=DB[id];if(!g)return null;const j=JOGOS.find(x=>x.id===id),n=golsNos(g);return j.casa===NOS?[n,g.adv]:[g.adv,n];};
+const quando=g=>`${g.per}º T ${fmt(seg(g))}`;
+const naQuadra=(g,i)=>Object.values(g.esc).includes(i);
+
+function renderJogos(){
+  $("avJogos").innerHTML=JOGOS.map(j=>{const p=placar(j.id);
+    return`<div class="av-jogo${j.id===atual?" on":""}" data-id="${j.id}">${p?`<span class="pl">${p[0]} × ${p[1]}</span>`:""}<small>${j.rod} · ${j.dia} · ${j.hora}</small><b>${j.casa} × ${j.fora}</b></div>`;}).join("");
+  $("avJogos").querySelectorAll(".av-jogo").forEach(d=>d.onclick=()=>{atual=d.dataset.id;DB._atual=atual;grava();tudo();});
+}
+function renderPlacar(pisca){
+  const j=jogo(),g=J(),p=placar(atual)||[0,0];
+  $("avCasa").textContent=j.casa;$("avFora").textContent=j.fora;
+  $("avCasa").classList.toggle("nos",j.casa===NOS);$("avFora").classList.toggle("nos",j.fora===NOS);
+  const gc=$("avGC"),gf=$("avGF");
+  if(pisca!==undefined){const el2=(pisca==="nos")===(j.casa===NOS)?gc:gf;el2.classList.remove("pisca");void el2.offsetWidth;el2.classList.add("pisca");}
+  gc.textContent=p[0];gf.textContent=p[1];
+  const adv=j.casa===NOS?j.fora:j.casa;
+  $("avAdvBox").innerHTML=`Gols de ${adv}: <button data-a="-">−</button><b style="font-size:1.3rem;color:var(--txt)">${g.adv}</b><button data-a="+">+</button>`;
+  $("avAdvBox").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    if(b.dataset.a==="+"){g.adv++;g.log.push({q:quando(g),txt:`⚽ Gol de ${adv}`,adv:1});renderPlacar("adv");golAdv();}
+    else if(g.adv>0){g.adv--;const k=g.log.map(l=>!!l.adv).lastIndexOf(true);if(k>=0)g.log.splice(k,1);renderPlacar();}
+    grava();renderLog();renderJogos();});
+  relogio();
+}
+function relogio(){
+  const g=J(),s=seg(g),r=$("avRel");
+  r.textContent=fmt(s);r.classList.toggle("corre",!!g.ini);r.classList.toggle("fim",s>=DUR);
+  $("avPer").textContent=g.per===1?"1º tempo":"2º tempo";
+  if(g.ini&&s>=DUR){g.base=DUR;g.ini=null;g.log.push({q:`${g.per}º T 30:00`,txt:`⏱ Fim do ${g.per}º tempo`});grava();renderLog();}
+}
+setInterval(relogio,500);
+$("avIni").onclick=()=>{const g=J();if(g.ini||seg(g)>=DUR)return;g.ini=Date.now();if(g.base===0)g.log.push({q:quando(g),txt:`▶ Início do ${g.per}º tempo`});grava();relogio();renderLog();};
+$("avPar").onclick=()=>{const g=J();if(!g.ini)return;g.base=seg(g);g.ini=null;grava();relogio();};
+$("avT2").onclick=()=>{const g=J();if(g.per===2)return;if(g.ini){g.base=seg(g);g.ini=null;}g.log.push({q:quando(g),txt:"⏸ Intervalo"});g.per=2;g.base=0;grava();relogio();renderLog();};
+let zt=0;$("avZT").onclick=e=>{if(Date.now()-zt>2500){zt=Date.now();e.target.textContent="Confirmar?";e.target.classList.add("perigo");setTimeout(()=>{e.target.textContent="↺ Zerar tempo";e.target.classList.remove("perigo");},2500);return;}
+  const g=J();g.base=0;g.ini=null;grava();relogio();e.target.textContent="↺ Zerar tempo";e.target.classList.remove("perigo");zt=0;};
+
+function renderTab(){
+  const g=J();
+  let h=`<thead><tr><th>Atleta</th>${TIPOS.map(t=>`<th>${t[1]}</th>`).join("")}</tr></thead><tbody>`;
+  E.ATL.forEach((a,i)=>{const s=g.st[i],q=naQuadra(g,i);
+    h+=`<tr class="${s.vm?"verm-row":""}"><td><div class="av-at"><img src="${E.FOTOS[a.f]}" alt=""><span class="num">${a.n}</span><div>${a.nome}<small>${s.vm?"Desqualificada":q?"Em quadra":"Reserva"}${a.gk?" · Goleira":""}</small></div></div></td>`+
+      TIPOS.map(([k])=>`<td><span class="av-ct"><button data-i="${i}" data-k="${k}" data-a="-">−</button><span class="${s[k]?"pos":""}">${s[k]}</span><button data-i="${i}" data-k="${k}" data-a="+">+</button></span></td>`).join("")+`</tr>`;});
+  $("avTab").innerHTML=h+"</tbody>";
+  $("avTab").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,k=b.dataset.k,s=g.st[i],a=E.ATL[i];
+    if(b.dataset.a==="+"){s[k]++;g.log.push({q:quando(g),txt:`${TIPOS.find(t=>t[0]===k)[1].split(" ")[0]} ${NOME_T[k]}: ${a.n} ${a.nome}`,i,k});}
+    else if(s[k]>0){s[k]--;for(let x=g.log.length-1;x>=0;x--){if(g.log[x].i===i&&g.log[x].k===k){g.log.splice(x,1);break;}}}
+    grava();renderTab();renderPlacar(k==="gol"&&b.dataset.a==="+"?"nos":undefined);renderLog();renderJogos();renderQuadra();if(b.dataset.a==="+")quadraEvento(i,k);});
+}
+let sq=null,sb=null;
+function chip(i,onde,slot){const a=E.ATL[i],d=document.createElement("div");d.className="av-chip";
+  d.innerHTML=`<img src="${E.FOTOS[a.f]}" alt="">${a.n} · ${a.nome.split(" ")[0]}${onde==="q"?` <small style="color:var(--mut)">${slot}</small>`:""}`;
+  if((onde==="q"&&sq===slot)||(onde==="b"&&sb===i))d.classList.add("sel");
+  d.onclick=()=>{const g=J();if(onde==="q")sq=sq===slot?null:slot;else sb=sb===i?null:i;
+    if(sq!==null&&sb!==null){const sai=g.esc[sq];g.banco[g.banco.indexOf(sb)]=sai;g.esc[sq]=sb;
+      g.log.push({q:quando(g),txt:`🔄 Substituição: entra ${E.ATL[sb].n} ${E.ATL[sb].nome}, sai ${E.ATL[sai].n} ${E.ATL[sai].nome}`});
+      $("avSubMsg").innerHTML=`🔄 Entra <b>${E.ATL[sb].nome}</b>, sai <b>${E.ATL[sai].nome}</b> (${quando(g)})`;$("avSubMsg").classList.add("ok");
+      const ent=sb;sq=sb=null;grava();renderTab();renderLog();renderQuadra(ent);fxTexto("🔄",QPOS[Object.keys(g.esc).find(s=>g.esc[s]===ent)][0],QPOS[Object.keys(g.esc).find(s=>g.esc[s]===ent)][1]-24,"#fff",16);}
+    renderSub();};
+  return d;}
+function renderSub(){const g=J();$("avQuadra").innerHTML="";$("avBanco").innerHTML="";
+  Object.keys(g.esc).forEach(s=>$("avQuadra").appendChild(chip(g.esc[s],"q",s)));
+  g.banco.forEach(i=>$("avBanco").appendChild(chip(i,"b")));}
+function renderLog(){const g=J();
+  $("avLog").innerHTML=g.log.length?g.log.map(l=>`<li><b>${l.q}</b> · ${l.txt}</li>`).join(""):'<li style="color:var(--mut)">Nenhum lance registrado ainda.</li>';
+  $("avLog").scrollTop=1e6;}
+let zz=0;$("avZerar").onclick=e=>{if(Date.now()-zz>2500){zz=Date.now();e.target.textContent="Clique de novo para confirmar";e.target.classList.add("perigo");
+  setTimeout(()=>{e.target.textContent="🗑 Zerar este jogo";e.target.classList.remove("perigo");},2500);return;}
+  DB[atual]=novo();grava();zz=0;e.target.textContent="🗑 Zerar este jogo";e.target.classList.remove("perigo");tudo();};
+
+/* relatório em PDF */
+$("avPDF").onclick=()=>{
+  const j=jogo(),g=J(),p=placar(atual)||[0,0];
+  const tot={gol:0,falta:0,am:0,vm:0,az:0};
+  const linhas=E.ATL.map((a,i)=>{const s=g.st[i];for(const k in tot)tot[k]+=s[k];
+    return`<tr><td><img src="${E.FOTOS[a.f]}"> <b>${a.n}</b> ${a.nome}${a.gk?" (goleira)":""}</td><td>${s.gol}</td><td>${s.falta}</td><td>${s.am}</td><td>${s.vm}</td><td>${s.az}</td></tr>`;}).join("");
+  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Relatório ${j.rod}</title><style>
+   body{font-family:Segoe UI,Arial,sans-serif;color:#111;margin:26px}h1{margin:0 0 4px}.info{color:#555;margin-bottom:14px}
+   .placar{display:flex;justify-content:center;align-items:center;gap:22px;border:3px solid #111;border-radius:12px;padding:14px;margin:12px 0 20px;font-size:22px;font-weight:800}
+   .placar .n{font-size:44px}.nos{color:#1d5fbf}table{width:100%;border-collapse:collapse;margin-bottom:18px}th,td{border:1px solid #ccc;padding:6px 8px;text-align:center}
+   th{background:#eee}td:first-child,th:first-child{text-align:left}td img{width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle}
+   tfoot td{font-weight:800;background:#f6f6f6}ol li{padding:3px 0}h2{font-size:18px;border-bottom:2px solid #111;padding-bottom:4px}</style></head><body>
+   <h1>Relatório de jogo · Handebol de surdos</h1>
+   <div class="info">${j.rod} · ${j.dia} · ${j.hora} · Relatório gerado em ${new Date().toLocaleString("pt-BR")}</div>
+   <div class="placar"><span class="${j.casa===NOS?"nos":""}">${j.casa}</span><span class="n">${p[0]} × ${p[1]}</span><span class="${j.fora===NOS?"nos":""}">${j.fora}</span></div>
+   <h2>Estatísticas das atletas (${NOS})</h2>
+   <table><thead><tr><th>Atleta</th><th>Gols</th><th>Faltas</th><th>Amarelo</th><th>Vermelho</th><th>Azul</th></tr></thead><tbody>${linhas}</tbody>
+   <tfoot><tr><td>Total</td><td>${tot.gol}</td><td>${tot.falta}</td><td>${tot.am}</td><td>${tot.vm}</td><td>${tot.az}</td></tr></tfoot></table>
+   <h2>Lances do jogo</h2><ol>${g.log.map(l=>`<li><b>${l.q}</b> · ${l.txt}</li>`).join("")||"<li>Nenhum lance registrado.</li>"}</ol>
+   <p style="margin-top:30px">Professor: Gabriel Lélis</p><p>Assinatura: ______________________________</p></body></html>`;
+  const fr=document.createElement("iframe");fr.style.cssText="position:fixed;width:0;height:0;border:0";document.body.appendChild(fr);
+  fr.contentDocument.open();fr.contentDocument.write(html);fr.contentDocument.close();
+  setTimeout(()=>{fr.contentWindow.focus();fr.contentWindow.print();setTimeout(()=>fr.remove(),3000);},500);
+};
+
+/* quadra visual */
+const QPOS={GO:[22,100],PE:[350,18],AE:[268,52],C:[248,100],AD:[268,148],PD:[350,182],P:[322,100]};
+const avSvg=$("avSvg");drawCourt(avSvg);const avPl=el("g",{},avSvg),avFx=el("g",{},avSvg);
+const posDe=i=>{const g=J();for(const s in g.esc)if(g.esc[s]===i)return QPOS[s];return null;};
+function renderQuadra(entra){
+  const g=J();avPl.innerHTML="";
+  for(const s in g.esc){const i=g.esc[s],[x,y]=QPOS[s],c0=el("g",{transform:`translate(${x},${y})`},avPl),c=el("g",{class:"av-pl"+(entra===i?" entra":"")},c0);
+    const sc=el("g",{transform:"scale(1.35)"},c);fotoNode(sc,i,0,0,s==="GO"?"#30a46c":"#2f80ed",avSvg);
+    const st=g.st[i];if(st.vm){c.style.opacity=.45;el("circle",{r:15,fill:"none",stroke:"#e5484d","stroke-width":2.5},c);}
+    else if(st.am){el("rect",{x:-17,y:-16,width:5,height:7,rx:1,fill:"#f6d24a",stroke:"#111","stroke-width":.5},c);}
+  }
+}
+function fxTexto(txt,x,y,cor,tam=34){const t=el("text",{x,y,class:"av-fx",fill:cor,style:`font-size:${tam}px`},avFx);t.textContent=txt;setTimeout(()=>t.remove(),1900);}
+function quadraEvento(i,k){
+  const p=posDe(i)||[200,100];
+  if(k==="gol"){
+    const b=el("circle",{r:4.5,fill:"#f2994a",stroke:"#5a2d00","stroke-width":1,cx:p[0]+8,cy:p[1]-8},avFx);
+    b.animate([{transform:"translate(0,0)"},{transform:`translate(${404-p[0]-8}px,${100-p[1]+8}px)`}],{duration:550,easing:"ease-in",fill:"forwards"});
+    setTimeout(()=>{b.remove();fxTexto("GOL!",200,70,"#f6d24a",46);fxTexto(E.ATL[i].nome.split(" ")[0],200,110,"#fff",18);},560);
+  }else if(k==="falta"){fxTexto("FALTA",p[0],p[1]-22,"#fff",14);}
+  else{const cor={am:"#f6d24a",vm:"#e5484d",az:"#2f80ed"}[k];
+    const r=el("rect",{x:p[0]-6,y:p[1]-44,width:12,height:17,rx:2,fill:cor,stroke:"#fff","stroke-width":1,class:"av-cart"},avFx);setTimeout(()=>r.remove(),1900);}
+}
+function golAdv(){fxTexto("Gol do adversário",200,100,"#e5484d",22);}
+function tudo(){sq=sb=null;renderQuadra();renderJogos();renderPlacar();renderTab();renderSub();renderLog();$("avSubMsg").classList.remove("ok");$("avSubMsg").innerHTML="Toque em uma atleta <b>em quadra</b> e depois em uma <b>reserva</b>.";}
+tudo();
+onShow["Ao vivo"]=tudo;
+})();
+</script>
+<script>
+/* ---------- LOGIN DA ABA AO VIVO ---------- */
+(function(){
+const HASH="495682fc2c001efeebcdababc98d93acce9701c89e5547c05f8fca9c24d9d446",$=id=>document.getElementById(id);
+function sha256(s){const K=[],H=[];let p=2;const prime=n=>{for(let f=2;f*f<=n;f++)if(n%f===0)return false;return true;};
+ for(let c=0;c<64;p++)if(prime(p)){if(c<8)H[c]=(Math.pow(p,1/2)*4294967296)|0;K[c++]=(Math.pow(p,1/3)*4294967296)|0;}
+ const b=unescape(encodeURIComponent(s)),l=b.length*8,w=[];
+ for(let i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<((3-i%4)*8);
+ w[l>>5]|=0x80<<(24-l%32);w[((l+64>>9)<<4)+15]=l;for(let i=0;i<w.length;i++)w[i]|=0;
+ const r=(x,n)=>(x>>>n)|(x<<(32-n));
+ for(let j=0;j<w.length;j+=16){const W=w.slice(j,j+16);let [a,b2,c,d,e,f,g,h]=H;
+  for(let i=0;i<64;i++){if(i>=16){const x=W[i-15],y=W[i-2];W[i]=(W[i-16]+(r(x,7)^r(x,18)^(x>>>3))+W[i-7]+(r(y,17)^r(y,19)^(y>>>10)))|0;}
+   const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+(W[i]|0))|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b2)^(a&c)^(b2&c)))|0;
+   h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b2;b2=a;a=(t1+t2)|0;}
+  H[0]=(H[0]+a)|0;H[1]=(H[1]+b2)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;}
+ return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("");}
+const ok=()=>{try{return sessionStorage.getItem("avLogado")===HASH;}catch(e){return window.__avLog===true;}};
+function mostra(){const l=ok();$("avLogin").hidden=l;$("avConteudo").hidden=!l;}
+function entrar(){
+  const h=sha256($("avUser").value.trim().toLowerCase()+":"+$("avPass").value);
+  if(h===HASH){try{sessionStorage.setItem("avLogado",HASH);}catch(e){window.__avLog=true;}$("avErro").textContent="";$("avPass").value="";mostra();if(onShow["Ao vivo"])onShow["Ao vivo"]();}
+  else{$("avErro").textContent="Login ou senha incorretos.";const b=document.querySelector(".av-login-box");b.classList.remove("treme");void b.offsetWidth;b.classList.add("treme");}
+}
+$("avEntrar").onclick=entrar;
+$("avPass").onkeydown=e=>{if(e.key==="Enter")entrar();};
+$("avUser").onkeydown=e=>{if(e.key==="Enter")$("avPass").focus();};
+$("avSair").onclick=()=>{try{sessionStorage.removeItem("avLogado");}catch(e){window.__avLog=false;}mostra();};
+mostra();
+})();
+</script>
+<script>
+(function(){
+
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const R=Math.PI/180, dir=a=>[Math.sin(a*R),Math.cos(a*R)];
+const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+
+/* comprimentos do boneco */
+const L={tronco:30,ombro:26,braco:15,ante:14,coxa:17,perna:17,cabeca:8.5,pesc:12};
+
+/* pose base: x,y = quadril; t = inclinação do tronco; ângulos absolutos (0 = para baixo, 90 = para frente, 180 = para cima) */
+const P=o=>Object.assign({x:80,y:106,t:0,aR:[5,0],aL:[-5,0],lR:[4,0],lL:[-4,0]},o);
+const sh=(p,dx)=>Object.assign({},p,{x:p.x+dx});
+
+function juntas(p){
+  const up=[Math.sin(p.t*R),-Math.cos(p.t*R)];
+  const H=[p.x,p.y],N=[p.x+up[0]*L.tronco,p.y+up[1]*L.tronco],S=[p.x+up[0]*L.ombro,p.y+up[1]*L.ombro];
+  const C=[p.x+up[0]*(L.tronco+L.pesc),p.y+up[1]*(L.tronco+L.pesc)];
+  const membro=(O,[a,b],l1,l2)=>{const d1=dir(a),E=[O[0]+d1[0]*l1,O[1]+d1[1]*l1],d2=dir(a+b),M=[E[0]+d2[0]*l2,E[1]+d2[1]*l2];return{E,M,ang:a+b};};
+  return{H,N,S,C,
+    aR:membro(S,p.aR,L.braco,L.ante),aL:membro(S,p.aL,L.braco,L.ante),
+    lR:membro(H,p.lR,L.coxa,L.perna),lL:membro(H,p.lL,L.coxa,L.perna)};
+}
+function posMao(j,lado){const m=j[lado==="L"?"aL":"aR"],d=dir(m.ang);return[m.M[0]+d[0]*7,m.M[1]+d[1]*7];}
+
+function lerpPose(a,b,p){
+  const o={};
+  for(const k in a){
+    if(Array.isArray(a[k]))o[k]=a[k].map((v,i)=>v+(b[k][i]-v)*p);
+    else if(typeof a[k]==="number")o[k]=a[k]+(b[k]-a[k])*p;
+    else o[k]=p<.5?a[k]:b[k];
+  }
+  if(b.card!==undefined&&a.card===undefined)o.card=p>=.5?b.card:undefined;
+  return o;
+}
+
+/* ---------- desenho ---------- */
+function criaFig(svg,cor){
+  const g=el("g",{class:"pg-fig"},svg);
+  const paths=["lL","aL","tronco","lR","aR"].map(()=>el("path",{},g));
+  const cab=el("circle",{r:L.cabeca},g);
+  const card=el("rect",{width:11,height:15,rx:1.5,fill:"#f6d24a",stroke:"#111","stroke-width":1.5,visibility:"hidden"},g);
+  if(cor){paths.forEach(p=>p.style.stroke=cor);cab.style.fill=cor;}
+  return{g,paths,cab,card};
+}
+function desenha(f,p){
+  const j=juntas(p),pt=a=>a[0].toFixed(1)+","+a[1].toFixed(1);
+  const lim=(O,m)=>`M${pt(O)}L${pt(m.E)}L${pt(m.M)}`;
+  f.paths[0].setAttribute("d",lim(j.H,j.lL));
+  f.paths[1].setAttribute("d",lim(j.S,j.aL));
+  f.paths[2].setAttribute("d",`M${pt(j.H)}L${pt(j.N)}`);
+  f.paths[3].setAttribute("d",lim(j.H,j.lR));
+  f.paths[4].setAttribute("d",lim(j.S,j.aR));
+  f.cab.setAttribute("cx",j.C[0]);f.cab.setAttribute("cy",j.C[1]);
+  if(p.card){const m=posMao(j,"R");f.card.setAttribute("x",m[0]-5.5);f.card.setAttribute("y",m[1]-12);f.card.setAttribute("visibility","visible");}
+  else f.card.setAttribute("visibility","hidden");
+  return j;
+}
+
+/* ---------- motor de animação ---------- */
+const cenas=[];let pausado=false,vel=1,tGlobal=0,ultimo=performance.now();
+function cria(container,def,w=160,h=160){
+  const svg=el("svg",{viewBox:`0 0 ${w} ${h}`},null);container.prepend(svg);
+  el("line",{x1:8,y1:141,x2:w-8,y2:141,class:"pg-chao"},svg);
+  if(def.deco)def.deco(svg);
+  const figs=def.frames[0].f.map((_,k)=>criaFig(svg,(def.cores||[])[k]));
+  const bola=el("circle",{r:5.5,class:"pg-bola"},svg);
+  const txt=el("text",{class:"pg-txt",x:def.tx||w/2,y:def.ty||45},svg);if(def.txtCor)txt.style.fill=def.txtCor;if(def.txtSize)txt.style.fontSize=def.txtSize+"px";
+  const est=def.frames.map(fr=>fr.f.map(juntas));
+  const total=def.frames.reduce((s,f)=>s+f.d,0);
+  cenas.push({svg,def,figs,bola,txt,est,total,off:Math.random()*total*(def.sync?0:1)});
+}
+function resolveBola(spec,j){
+  if(!spec)return null;
+  if(Array.isArray(spec))return spec;
+  return posMao(j[spec.f||0],spec.h||"R");
+}
+function quadro(c,t){
+  const fr=c.def.frames,n=fr.length;
+  let tt=(t+c.off)%c.total,i=0;
+  // segmento i -> i+1 dura fr[i+1].d ; o primeiro quadro guarda a duração do fechamento do ciclo
+  let acc=0;
+  for(i=0;i<n;i++){const d=fr[(i+1)%n].d;if(tt<acc+d){break;}acc+=d;}
+  if(i>=n)i=n-1;
+  const B=(i+1)%n,d=fr[B].d,p=ease(Math.min(1,(tt-acc)/d));
+  const A=fr[i],Bf=fr[B];
+  const js=A.f.map((pa,k)=>desenha(c.figs[k],lerpPose(pa,Bf.f[k],p)));
+  // bola
+  let pos=null;
+  if(A.ball&&Bf.ball){
+    const mesmo=!Array.isArray(A.ball)&&!Array.isArray(Bf.ball)&&A.ball.f===Bf.ball.f&&A.ball.h===Bf.ball.h;
+    if(mesmo)pos=resolveBola(A.ball,js);
+    else{
+      const pa=Array.isArray(A.ball)?A.ball:resolveBola(A.ball,c.est[i]);
+      const pb=Array.isArray(Bf.ball)?Bf.ball:resolveBola(Bf.ball,c.est[B]);
+      pos=[pa[0]+(pb[0]-pa[0])*p,pa[1]+(pb[1]-pa[1])*p];
+    }
+  }
+  if(pos){c.bola.setAttribute("cx",pos[0]);c.bola.setAttribute("cy",pos[1]);c.bola.style.display="";}
+  else c.bola.style.display="none";
+  const tx=A.txt||Bf.txt||"";c.txt.textContent=tx;
+}
+function loop(now){
+  const dt=now-ultimo;ultimo=now;
+  if(!pausado)tGlobal+=dt*vel;
+  cenas.forEach(c=>{if(c.svg.closest("section.on"))quadro(c,tGlobal);});
+  requestAnimationFrame(loop);
+}
+
+/* ---------- POSES ---------- */
+const bR={f:0,h:"R"};
+// corrida (vista lateral)
+const corA=o=>P(Object.assign({y:110,t:15,lR:[35,-10],lL:[-35,-70]},o));
+const corM=o=>P(Object.assign({y:104,t:15,lR:[10,-70],lL:[0,-5]},o));
+const corB=o=>P(Object.assign({y:110,t:15,lR:[-35,-70],lL:[35,-10]},o));
+const corM2=o=>P(Object.assign({y:104,t:15,lR:[0,-5],lL:[10,-70]},o));
+const comBola={aR:[70,60]};
+
+const CENAS=[
+ {nome:"Correr com a bola",desc:"Até 3 passos segurando",frames:[
+   {d:170,f:[corA({...comBola,aL:[-40,70]})],ball:bR},
+   {d:170,f:[corM({...comBola,aL:[0,60]})],ball:bR},
+   {d:170,f:[corB({...comBola,aL:[40,60]})],ball:bR},
+   {d:170,f:[corM2({...comBola,aL:[0,60]})],ball:bR}],
+   deco:s=>[100,112,124].forEach((y,i)=>el("line",{x1:22,y1:y,x2:42,y2:y,class:"pg-vel",style:`animation-delay:${i*.2}s`},s))},
+
+ {nome:"Driblar",desc:"Quicar a bola para avançar",frames:[
+   {d:330,f:[P({t:8,aR:[30,10],aL:[-30,40],lR:[15,-5],lL:[-15,-5],y:107})],ball:bR},
+   {d:330,f:[P({t:8,aR:[22,5],aL:[-20,40],lR:[4,-20],lL:[-4,0]})],ball:[101,134]},
+   {d:330,f:[P({t:8,aR:[30,10],aL:[-30,40],lR:[-15,-5],lL:[15,-5],y:107})],ball:bR},
+   {d:330,f:[P({t:8,aR:[22,5],aL:[-20,40],lR:[-4,0],lL:[4,-20]})],ball:[101,134]}]},
+
+ {nome:"Passe",desc:"Passar com as mãos",frames:[
+   {d:500,f:[P({y:108,lR:[25,-5],lL:[-25,-5],aR:[-50,60],aL:[40,40]})],ball:bR},
+   {d:550,f:[P({y:108,t:-10,lR:[25,-5],lL:[-25,-5],aR:[200,30],aL:[90,0]})],ball:bR},
+   {d:200,f:[P({y:108,t:15,lR:[25,-5],lL:[-25,-5],aR:[100,0],aL:[40,30]})],ball:bR},
+   {d:300,f:[P({y:108,t:20,lR:[25,-5],lL:[-25,-5],aR:[60,10],aL:[20,30]})],ball:[178,72]},
+   {d:500,f:[P({y:108,lR:[25,-5],lL:[-25,-5],aR:[10,10],aL:[-10,10]})],ball:null}]},
+
+ {nome:"Arremesso em salto",desc:"Saltar e arremessar ao gol",frames:[
+   {d:500,f:[P({y:112,t:15,lR:[40,-50],lL:[-20,-30],aR:[60,60],aL:[30,40]})],ball:bR},
+   {d:280,f:[P({y:102,t:5,lR:[70,-90],lL:[-15,0],aR:[170,40],aL:[70,0]})],ball:bR},
+   {d:320,f:[P({y:82,t:-10,lR:[80,-100],lL:[-10,-50],aR:[210,30],aL:[100,0]})],ball:bR},
+   {d:170,f:[P({y:80,t:20,lR:[70,-90],lL:[-10,-50],aR:[110,-10],aL:[60,0]})],ball:bR},
+   {d:250,f:[P({y:86,t:25,lR:[50,-70],lL:[-10,-40],aR:[60,10],aL:[30,10]})],ball:[178,96]},
+   {d:420,f:[P({y:112,t:20,lR:[30,-50],lL:[-20,-40],aR:[20,20],aL:[-20,20]})],ball:null},
+   {d:500,f:[P({y:108})],ball:null}]},
+
+ {nome:"Ponta em mergulho",desc:"Saltar sobre a área pela lateral",frames:[
+   {d:500,f:[corA({aR:[60,60],aL:[-30,60]})],ball:bR},
+   {d:330,f:[P({y:88,t:45,lR:[40,-90],lL:[-40,-30],aR:[200,30],aL:[90,0]})],ball:bR},
+   {d:300,f:[P({y:92,t:70,lR:[-40,-20],lL:[-60,-10],aR:[130,0],aL:[100,0]})],ball:bR},
+   {d:200,f:[P({y:96,t:75,lR:[-50,-20],lL:[-70,-10],aR:[85,0],aL:[100,0]})],ball:[178,112]},
+   {d:400,f:[P({x:85,y:128,t:85,lR:[-80,0],lL:[-95,0],aR:[95,0],aL:[100,0]})],ball:null},
+   {d:650,f:[P({y:107})],ball:null}]},
+
+ {nome:"Goleiro",desc:"Defende com qualquer parte do corpo",frames:[
+   {d:500,f:[P({y:109,lR:[25,0],lL:[-25,0],aR:[110,40],aL:[-110,-40]})],ball:null},
+   {d:500,f:[P({y:109,lR:[25,0],lL:[-25,0],aR:[110,40],aL:[-110,-40]})],ball:[165,30]},
+   {d:330,f:[P({y:92,t:18,lR:[85,0],lL:[-15,0],aR:[150,0],aL:[-160,0]})],ball:bR},
+   {d:350,f:[P({y:96,t:12,lR:[70,0],lL:[-15,0],aR:[160,0],aL:[-150,0]})],ball:[150,5]},
+   {d:500,f:[P({y:109,lR:[25,0],lL:[-25,0],aR:[110,40],aL:[-110,-40]})],ball:null}]},
+
+ {nome:"Bloqueio",desc:"Braços levantados para bloquear",frames:[
+   {d:450,f:[P({y:111,t:5,lR:[35,-60],lL:[-5,-40],aR:[140,20],aL:[-140,-20]})],ball:null},
+   {d:300,f:[P({y:88,lR:[10,-20],lL:[-5,-30],aR:[155,0],aL:[-155,0]})],ball:[165,52]},
+   {d:200,f:[P({y:86,lR:[10,-20],lL:[-5,-30],aR:[158,0],aL:[-155,0]})],ball:bR},
+   {d:320,f:[P({y:96,lR:[15,-30],lL:[-5,-30],aR:[150,0],aL:[-150,0]})],ball:[178,100]},
+   {d:400,f:[P({y:111,t:5,lR:[35,-60],lL:[-5,-40],aR:[140,20],aL:[-140,-20]})],ball:null}]},
+
+ {nome:"Deslocamento lateral",desc:"Acompanhar o atacante",frames:[
+   {d:280,f:[P({x:60,y:109,lR:[28,0],lL:[-28,0],aR:[135,20],aL:[-135,-20]})],ball:null},
+   {d:280,f:[P({x:75,y:106,lR:[7,0],lL:[-7,0],aR:[135,20],aL:[-135,-20]})],ball:null},
+   {d:280,f:[P({x:95,y:109,lR:[28,0],lL:[-28,0],aR:[135,20],aL:[-135,-20]})],ball:null},
+   {d:280,f:[P({x:75,y:106,lR:[7,0],lL:[-7,0],aR:[135,20],aL:[-135,-20]})],ball:null}]},
+
+ {nome:"Comemoração",desc:"Gol válido: bola passou toda a linha",frames:[
+   {d:330,f:[P({y:108,lR:[12,0],lL:[-12,0],aR:[145,-20],aL:[-145,20]})],ball:null},
+   {d:300,f:[P({y:90,lR:[22,0],lL:[-22,0],aR:[165,0],aL:[-165,0]})],ball:null,txt:"GOL!"},
+   {d:300,f:[P({y:108,lR:[12,0],lL:[-12,0],aR:[145,-20],aL:[-145,20]})],ball:null,txt:"GOL!"}],ty:30},
+
+ {nome:"Árbitro: jogo passivo",desc:"Braço levantado: aviso de passivo",frames:[
+   {d:700,f:[P({})],ball:null},
+   {d:600,f:[P({aR:[178,0]})],ball:null},
+   {d:1400,f:[P({aR:[178,0]})],ball:null}]},
+
+ {nome:"Árbitro: cartão amarelo",desc:"Advertência ao jogador",frames:[
+   {d:700,f:[P({})],ball:null},
+   {d:500,f:[P({aR:[165,-5],card:true})],ball:null},
+   {d:1400,f:[P({aR:[165,-5],card:true})],ball:null}]},
+
+ {nome:"Exclusão de 2 minutos",desc:"Jogador sai e espera fora",frames:[
+   {d:600,f:[P({x:40})],ball:null},
+   {d:250,f:[corA({x:60,aR:[30,60],aL:[-30,60],t:8})],ball:null},
+   {d:250,f:[corB({x:80,aR:[-30,60],aL:[30,60],t:8})],ball:null},
+   {d:250,f:[corA({x:100,aR:[30,60],aL:[-30,60],t:8})],ball:null},
+   {d:500,f:[P({x:112,y:120,t:-5,lR:[90,-90],lL:[85,-85],aR:[60,-40],aL:[50,-30]})],ball:null,txt:"2:00"},
+   {d:1600,f:[P({x:112,y:120,t:-5,lR:[90,-90],lL:[85,-85],aR:[60,-40],aL:[50,-30]})],ball:null,txt:"2:00"}],
+   deco:s=>{el("rect",{x:96,y:121,width:34,height:6,fill:"#777"},s);el("rect",{x:100,y:127,width:4,height:14,fill:"#777"},s);el("rect",{x:122,y:127,width:4,height:14,fill:"#777"},s);},tx:115,ty:40}
+];
+
+/* cena principal: lance completo */
+const K0=P({x:416,y:109,lR:[25,0],lL:[-25,0],aR:[110,40],aL:[-110,-40]});
+const KD=P({x:410,y:98,t:-35,lR:[30,0],lL:[-70,0],aR:[160,0],aL:[-120,0]});
+const KS=P({x:416,y:106});
+const hold={aR:[70,60]};
+const HERO={sync:true,tx:190,ty:70,frames:[
+  {d:1,  f:[corA({x:40,...hold,aL:[-40,70]}),K0],ball:bR},
+  {d:200,f:[corM({x:75,...hold,aL:[0,60]}),K0],ball:bR},
+  {d:200,f:[corB({x:110,...hold,aL:[40,60]}),K0],ball:bR},
+  {d:200,f:[corM2({x:145,...hold,aL:[0,60]}),K0],ball:bR},
+  {d:200,f:[corA({x:180,...hold,aL:[-40,70]}),K0],ball:bR},
+  {d:200,f:[corM({x:215,...hold,aL:[0,60]}),K0],ball:bR},
+  {d:220,f:[P({x:250,y:112,t:15,lR:[40,-50],lL:[-20,-30],aR:[60,60],aL:[30,40]}),K0],ball:bR},
+  {d:260,f:[P({x:275,y:100,t:5,lR:[70,-90],lL:[-15,0],aR:[170,40],aL:[70,0]}),K0],ball:bR},
+  {d:300,f:[P({x:300,y:80,t:-10,lR:[80,-100],lL:[-10,-50],aR:[210,30],aL:[100,0]}),K0],ball:bR},
+  {d:160,f:[P({x:310,y:78,t:20,lR:[70,-90],lL:[-10,-50],aR:[110,-10],aL:[60,0]}),K0],ball:bR},
+  {d:260,f:[P({x:320,y:86,t:25,lR:[50,-70],lL:[-10,-40],aR:[60,10],aL:[30,10]}),KD],ball:[462,92],txt:"GOL!"},
+  {d:300,f:[P({x:330,y:112,t:20,lR:[30,-50],lL:[-20,-40],aR:[20,20],aL:[-20,20]}),KD],ball:[464,128],txt:"GOL!"},
+  {d:350,f:[P({x:330,y:92,lR:[22,0],lL:[-22,0],aR:[165,0],aL:[-165,0]}),KS],ball:[464,134],txt:"GOL!"},
+  {d:300,f:[P({x:330,y:108,lR:[12,0],lL:[-12,0],aR:[145,-20],aL:[-145,20]}),KS],ball:[464,134],txt:"GOL!"},
+  {d:300,f:[P({x:330,y:92,lR:[22,0],lL:[-22,0],aR:[165,0],aL:[-165,0]}),KS],ball:[464,134],txt:"GOL!"},
+  {d:900,f:[P({x:330,y:108,lR:[12,0],lL:[-12,0],aR:[145,-20],aL:[-145,20]}),KS],ball:null}
+ ],
+ deco:s=>{
+   // gol com rede
+   const g=el("g",{},s);
+   el("rect",{x:448,y:80,width:26,height:61,fill:"none",stroke:"#111","stroke-width":4},g);
+   for(let x=452;x<474;x+=6)el("line",{x1:x,y1:80,x2:x,y2:141,stroke:"#999","stroke-width":1},g);
+   for(let y=86;y<141;y+=6)el("line",{x1:448,y1:y,x2:474,y2:y,stroke:"#999","stroke-width":1},g);
+   // área de 6 m (tracejado no chão)
+   el("line",{x1:372,y1:144,x2:372,y2:150,stroke:"#111","stroke-width":3},g);
+   el("text",{x:372,y:160,"text-anchor":"middle","font-size":10,"font-weight":700},g).textContent="6 m";
+   el("line",{x1:342,y1:144,x2:342,y2:150,stroke:"#111","stroke-width":2,"stroke-dasharray":"2 2"},g);
+   el("text",{x:342,y:160,"text-anchor":"middle","font-size":10,"font-weight":700},g).textContent="9 m";
+ }};
+
+/* ---------- montagem ---------- */
+const hero=document.getElementById("pgHero");
+hero.innerHTML='<div class="pg-rot">Lance completo: corrida, salto, arremesso e gol</div>';
+cria(hero,HERO,480,170);
+const grid=document.getElementById("pgGrid");
+CENAS.forEach(c=>{
+  const d=document.createElement("div");d.className="pg-tile";
+  d.innerHTML=`<b>${c.nome}</b><small>${c.desc}</small>`;
+  grid.appendChild(d);cria(d,c);
+});
+document.getElementById("pgPausa").onclick=e=>{pausado=!pausado;e.target.textContent=pausado?"▶ Continuar":"⏸ Pausar";};
+document.getElementById("pgVel").oninput=e=>vel=+e.target.value;
+/* ---------- REGRAS DE DEFESA ---------- */
+const M=p=>Object.assign({},p,{t:-p.t,aR:p.aR.map(v=>-v),aL:p.aL.map(v=>-v),lR:p.lR.map(v=>-v),lL:p.lL.map(v=>-v)});
+const atk=o=>P(Object.assign({x:55,y:107,t:5,lR:[15,-5],lL:[-15,-5],aR:[70,60],aL:[30,40]},o));
+const dfn=o=>M(P(Object.assign({x:105,y:108,t:10,lR:[20,-10],lL:[-20,-10],aR:[60,60],aL:[40,60]},o)));
+const dfnR=o=>P(Object.assign({x:25,y:108,t:10,lR:[20,-10],lL:[-20,-10],aR:[60,60],aL:[40,60]},o));
+const B={f:0,h:"R"},BD={f:1,h:"R"};
+const lat=(x,ab)=>P({x,y:ab?109:106,lR:[ab?26:7,0],lL:[ab?-26:-7,0],aR:[135,20],aL:[-135,-20]});
+const latA=(x,ab)=>P({x,y:ab?109:106,lR:[ab?22:7,0],lL:[ab?-22:-7,0],aR:[120,40],aL:[-30,20]});
+const OK="✓",FT="FALTA!";
+const DEF_OK=[
+ {nome:"Usar o tronco",desc:"Bloquear a passagem com o corpo",frames:[
+  {d:600,f:[corA({x:30,aR:[160,20],aL:[-30,60]}),dfn({x:118})],ball:B},
+  {d:250,f:[corB({x:45,aR:[160,20],aL:[30,60]}),dfn({x:105})],ball:B},
+  {d:250,f:[corA({x:60,aR:[160,20],aL:[-30,60]}),dfn({x:86,t:5,aR:[20,130],aL:[10,130]})],ball:B},
+  {d:250,f:[atk({x:64,t:-12,aR:[160,20]}),dfn({x:83,t:5,aR:[20,130],aL:[10,130]})],ball:B,txt:OK},
+  {d:900,f:[atk({x:58,t:-5,aR:[160,20]}),dfn({x:83,t:5,aR:[20,130],aL:[10,130]})],ball:B,txt:OK}]},
+ {nome:"Braços levantados",desc:"Bloquear o arremesso",frames:[
+  {d:500,f:[atk({x:50}),dfn({x:100,aR:[140,20],aL:[150,10]})],ball:B},
+  {d:350,f:[P({x:50,y:96,t:-10,lR:[70,-90],lL:[-10,-50],aR:[210,30],aL:[100,0]}),dfn({x:98,y:96,aR:[165,0],aL:[175,0],lR:[10,-30],lL:[-10,-30]})],ball:B},
+  {d:180,f:[P({x:52,y:94,t:20,lR:[70,-90],lL:[-10,-50],aR:[120,-10],aL:[60,0]}),dfn({x:98,y:92,aR:[165,0],aL:[175,0],lR:[10,-30],lL:[-10,-30]})],ball:B},
+  {d:200,f:[P({x:52,y:94,t:20,lR:[70,-90],lL:[-10,-50],aR:[100,0],aL:[60,0]}),dfn({x:98,y:92,aR:[165,0],aL:[175,0],lR:[10,-30],lL:[-10,-30]})],ball:BD},
+  {d:400,f:[P({x:55,y:108,t:10,lR:[20,-30],lL:[-20,-30],aR:[60,10],aL:[30,10]}),dfn({x:100,aR:[160,0],aL:[170,0]})],ball:[25,136],txt:OK},
+  {d:800,f:[atk({x:55,aR:[20,10]}),dfn({x:100,aR:[160,0],aL:[170,0]})],ball:[22,136],txt:OK}]},
+ {nome:"Deslocamento lateral",desc:"Acompanhar o atacante",frames:[
+  {d:300,f:[latA(45,1),lat(100,1)],ball:B},
+  {d:300,f:[latA(55,0),lat(110,0)],ball:B},
+  {d:300,f:[latA(65,1),lat(120,1)],ball:B,txt:OK},
+  {d:300,f:[latA(55,0),lat(110,0)],ball:B,txt:OK}]},
+ {nome:"Mão aberta na bola",desc:"Tirar a bola, sem tocar no corpo",frames:[
+  {d:400,f:[P({x:50,t:8,aR:[30,10],aL:[-30,40],lR:[15,-5],lL:[-15,-5],y:107}),dfn({x:110})],ball:B},
+  {d:300,f:[P({x:50,t:8,aR:[22,5],aL:[-20,40]}),dfn({x:100})],ball:[71,134]},
+  {d:300,f:[P({x:50,t:8,aR:[30,10],aL:[-30,40],lR:[15,-5],lL:[-15,-5],y:107}),dfn({x:94})],ball:B},
+  {d:300,f:[P({x:50,t:8,aR:[22,5],aL:[-20,40]}),dfn({x:92,t:35,aR:[25,0],aL:[20,30],lR:[40,-20],lL:[-20,-10]})],ball:[64,121]},
+  {d:350,f:[P({x:50,t:-5,aR:[60,40],aL:[-20,40]}),dfn({x:92,t:30,aR:[40,0],aL:[20,30],lR:[40,-20],lL:[-20,-10]})],ball:[140,136],txt:OK},
+  {d:800,f:[P({x:50,t:-5,aR:[60,40],aL:[-20,40]}),dfn({x:100})],ball:[148,136],txt:OK}]},
+ {nome:"Contato frontal",desc:"Braços flexionados, de frente",frames:[
+  {d:500,f:[corA({x:35,aR:[160,20],aL:[-30,60]}),dfn({x:105})],ball:B},
+  {d:400,f:[corB({x:52,aR:[160,20],aL:[30,60]}),dfn({x:92,aR:[60,60],aL:[50,70]})],ball:B},
+  {d:300,f:[atk({x:60,aR:[160,20]}),dfn({x:86,aR:[60,60],aL:[50,70]})],ball:B,txt:OK},
+  {d:900,f:[atk({x:60,t:-3,aR:[160,20]}),dfn({x:86,aR:[60,60],aL:[50,70]})],ball:B,txt:OK}]},
+ {nome:"Fechar a trajetória",desc:"Entrar no caminho sem agarrar",frames:[
+  {d:500,f:[corA({x:30,aR:[70,60],aL:[-30,60]}),dfn({x:132,aR:[120,20],aL:[130,20]})],ball:B},
+  {d:250,f:[corM({x:42,aR:[70,60]}),dfn({x:117,aR:[120,20],aL:[130,20],lR:[28,0],lL:[-28,0]})],ball:B},
+  {d:250,f:[corB({x:54,aR:[70,60],aL:[30,60]}),dfn({x:102,aR:[120,20],aL:[130,20],lR:[8,0],lL:[-8,0]})],ball:B},
+  {d:250,f:[atk({x:58,t:-12}),dfn({x:88,aR:[120,20],aL:[130,20],lR:[25,0],lL:[-25,0]})],ball:B,txt:OK},
+  {d:900,f:[atk({x:55,t:-8}),dfn({x:88,aR:[120,20],aL:[130,20],lR:[25,0],lL:[-25,0]})],ball:B,txt:OK}]}
+];
+const DEF_NO=[
+ {nome:"Empurrar",desc:"Usar mãos ou braços para empurrar",frames:[
+  {d:500,f:[atk({x:55}),dfn({x:105})],ball:B},
+  {d:300,f:[atk({x:57}),dfn({x:95,t:20,aR:[90,0],aL:[85,0]})],ball:B},
+  {d:280,f:[P({x:40,y:106,t:-30,lR:[25,0],lL:[-10,-30],aR:[150,20],aL:[120,20]}),dfn({x:80,t:25,aR:[92,0],aL:[88,0]})],ball:B,txt:FT},
+  {d:350,f:[P({x:28,y:110,t:-25,lR:[30,-20],lL:[-25,-10],aR:[140,20],aL:[110,20]}),dfn({x:82,t:10,aR:[60,30],aL:[50,30]})],ball:B,txt:FT},
+  {d:800,f:[P({x:28,y:110,t:-25,lR:[30,-20],lL:[-25,-10],aR:[140,20],aL:[110,20]}),dfn({x:82,t:10,aR:[60,30],aL:[50,30]})],ball:B,txt:FT}]},
+ {nome:"Segurar",desc:"Agarrar o corpo ou a camisa",frames:[
+  {d:500,f:[corA({x:70,t:25,aR:[70,60],aL:[-30,60]}),dfnR({x:30})],ball:B},
+  {d:300,f:[corB({x:78,t:30,aR:[70,60],aL:[30,60]}),dfnR({x:45,t:20,aR:[85,0]})],ball:B},
+  {d:280,f:[corA({x:77,t:38,aR:[70,60],aL:[-30,60]}),dfnR({x:44,t:12,aR:[82,0]})],ball:B,txt:FT},
+  {d:280,f:[corB({x:77,t:38,aR:[70,60],aL:[30,60]}),dfnR({x:44,t:12,aR:[82,0]})],ball:B,txt:FT},
+  {d:280,f:[corA({x:77,t:38,aR:[70,60],aL:[-30,60]}),dfnR({x:44,t:12,aR:[82,0]})],ball:B,txt:FT},
+  {d:600,f:[corB({x:77,t:38,aR:[70,60],aL:[30,60]}),dfnR({x:44,t:12,aR:[82,0]})],ball:B,txt:FT}]},
+ {nome:"Puxar",desc:"Puxar o braço, a camisa ou o corpo",frames:[
+  {d:500,f:[atk({x:62}),dfnR({x:25})],ball:B},
+  {d:400,f:[P({x:62,t:-10,lR:[20,-5],lL:[-20,-5],aR:[200,30],aL:[90,0]}),dfnR({x:28,aR:[150,0],aL:[40,40]})],ball:B},
+  {d:300,f:[P({x:60,t:-25,lR:[20,-5],lL:[-20,-5],aR:[-20,20],aL:[90,0]}),dfnR({x:26,t:-5,aR:[60,20],aL:[40,40]})],ball:[72,136],txt:FT},
+  {d:900,f:[P({x:60,t:-25,lR:[20,-5],lL:[-20,-5],aR:[-20,20],aL:[90,0]}),dfnR({x:26,t:-5,aR:[60,20],aL:[40,40]})],ball:[76,136],txt:FT}]},
+ {nome:"Golpear",desc:"Bater no braço ou no corpo",frames:[
+  {d:500,f:[atk({x:55,aR:[130,10]}),dfn({x:98,aR:[170,0]})],ball:B},
+  {d:180,f:[atk({x:55,aR:[130,10]}),dfn({x:95,t:15,aR:[95,10]})],ball:B,txt:FT},
+  {d:350,f:[atk({x:55,t:-10,aR:[60,20]}),dfn({x:95,t:15,aR:[60,10]})],ball:[80,136],txt:FT},
+  {d:900,f:[atk({x:55,t:-10,aR:[60,20]}),dfn({x:95,t:15,aR:[60,10]})],ball:[84,136],txt:FT}]},
+ {nome:"Abraçar",desc:"Prender o adversário com os braços",frames:[
+  {d:500,f:[corA({x:40,aR:[150,30],aL:[-30,60]}),dfn({x:105})],ball:B},
+  {d:350,f:[atk({x:60,aR:[150,30]}),dfn({x:78,t:10,aR:[80,60],aL:[70,70]})],ball:B},
+  {d:280,f:[atk({x:58,t:-12,aR:[160,30],aL:[150,20]}),dfn({x:76,t:15,aR:[80,70],aL:[70,80]})],ball:B,txt:FT},
+  {d:280,f:[atk({x:62,t:12,aR:[150,30],aL:[150,20]}),dfn({x:76,t:15,aR:[80,70],aL:[70,80]})],ball:B,txt:FT},
+  {d:700,f:[atk({x:58,t:-12,aR:[160,30],aL:[150,20]}),dfn({x:76,t:15,aR:[80,70],aL:[70,80]})],ball:B,txt:FT}]},
+ {nome:"Derrubar",desc:"Provocar a queda de forma ilegal",frames:[
+  {d:500,f:[corA({x:40,aR:[70,60],aL:[-30,60]}),dfn({x:112})],ball:B},
+  {d:300,f:[corB({x:58,aR:[70,60],aL:[30,60]}),dfn({x:92,t:30,aR:[90,0],aL:[100,0],lR:[30,-20],lL:[-30,-10]})],ball:B},
+  {d:300,f:[P({x:52,y:110,t:-50,lR:[60,-10],lL:[20,-30],aR:[160,0],aL:[130,0]}),dfn({x:85,t:20,aR:[80,0],aL:[90,0]})],ball:[30,90],txt:FT},
+  {d:350,f:[P({x:52,y:133,t:-88,lR:[85,0],lL:[95,0],aR:[-150,0],aL:[-120,0]}),dfn({x:92})],ball:[18,136],txt:FT},
+  {d:900,f:[P({x:52,y:133,t:-88,lR:[85,0],lL:[95,0],aR:[-150,0],aL:[-120,0]}),dfn({x:92})],ball:[18,136],txt:FT}]},
+ {nome:"Bater no rosto",desc:"Atingir a cabeça ou o rosto",frames:[
+  {d:500,f:[atk({x:58,aR:[200,30]}),dfn({x:96,aR:[60,60]})],ball:B},
+  {d:200,f:[atk({x:58,aR:[200,30]}),dfn({x:86,t:10,aR:[140,0]})],ball:B},
+  {d:300,f:[atk({x:52,t:-30,aR:[200,30]}),dfn({x:86,t:10,aR:[115,0]})],ball:B,txt:FT},
+  {d:900,f:[atk({x:52,t:-30,aR:[200,30]}),dfn({x:86,t:10,aR:[100,0]})],ball:B,txt:FT}]},
+ {nome:"Por trás ou pela lateral",desc:"Bloqueio perigoso",frames:[
+  {d:500,f:[atk({x:85}),dfnR({x:15})],ball:B},
+  {d:350,f:[P({x:88,y:94,t:-10,lR:[70,-90],lL:[-10,-50],aR:[210,30],aL:[100,0]}),dfnR({x:45,t:20,lR:[35,-10],lL:[-35,-70],aR:[60,60]})],ball:B},
+  {d:250,f:[P({x:95,y:96,t:45,lR:[40,-60],lL:[-30,-40],aR:[150,30],aL:[120,0]}),dfnR({x:64,t:25,aR:[90,0],aL:[85,0]})],ball:[120,60],txt:FT},
+  {d:350,f:[P({x:100,y:126,t:80,lR:[-70,0],lL:[-90,0],aR:[100,0],aL:[110,0]}),dfnR({x:62})],ball:[146,136],txt:FT},
+  {d:800,f:[P({x:100,y:126,t:80,lR:[-70,0],lL:[-90,0],aR:[100,0],aL:[110,0]}),dfnR({x:62})],ball:[148,136],txt:FT}]}
+];
+const montaDef=(lista,id,cls,cor)=>{
+  const box=document.getElementById(id);
+  lista.forEach(c=>{
+    Object.assign(c,{cores:["#111","#d32f2f"],txtCor:cor,txtSize:cls==="ok"?40:30,ty:40});
+    const d=document.createElement("div");d.className="pg-tile";
+    d.innerHTML=`<b class="${cls}">${cls==="ok"?"✓":"✗"} ${c.nome}</b><small>${c.desc}</small>`;
+    box.appendChild(d);cria(d,c);
+  });
+};
+montaDef(DEF_OK,"defOk","ok","#30a46c");
+montaDef(DEF_NO,"defNo","no","#e5484d");
+/* ---------- SINAIS DOS PLANOS ---------- */
+const SIN=[
+ {l:"A",c:"#2f80ed",nome:"Plano A: Ataque 3:3",desc:"Mão aberta sobre a cabeça",pose:P({aR:[125,100],aL:[-5,0]}),extra:"✋",ex:[84,48]},
+ {l:"B",c:"#30a46c",nome:"Plano B: Dois pivôs",desc:"Dois dedos levantados",pose:P({aR:[155,0],aL:[-5,0]}),extra:"✌",ex:[112,38]},
+ {l:"C",c:"#f2994a",nome:"Plano C: Contra-ataque",desc:"Braço apontando para frente",pose:P({t:5,aR:[90,0],aL:[-10,0],lR:[12,-5],lL:[-12,-5]})},
+ {l:"D",c:"#e5484d",nome:"Plano D: Ataque especial",desc:"Dois braços levantados",pose:P({aR:[170,0],aL:[-170,0]})}
+];
+const sb=document.getElementById("sinaisPlano");
+SIN.forEach(s=>{
+  const base=P({});
+  const def={txtCor:s.c,txtSize:40,tx:30,ty:42,cores:["#111"],frames:[
+    {d:600,f:[base],ball:null},
+    {d:500,f:[s.pose],ball:null,txt:s.l},
+    {d:1600,f:[s.pose],ball:null,txt:s.l}]};
+  const d=document.createElement("div");d.className="pg-tile";
+  d.innerHTML=`<b style="color:${s.c}">${s.nome}</b><small>${s.desc}</small>`;
+  sb.appendChild(d);cria(d,def);
+  if(s.extra){const t=el("text",{x:s.ex[0],y:s.ex[1],"font-size":18,"text-anchor":"middle",opacity:0,style:"transition:opacity .3s"},d.querySelector("svg"));setInterval(()=>{t.setAttribute("opacity",d.querySelector(".pg-txt").textContent?1:0)},150);t.textContent=s.extra;}
+});
+requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>
