@@ -393,6 +393,41 @@ header .prof{margin-top:8px;display:inline-block;background:#ffffff1a;border:1px
   </div>
 </section>
 
+<!-- ÁRBITROS -->
+<section data-t="Árbitros">
+  <h2>🧑‍⚖️ Arbitragem e gestos dos árbitros</h2>
+  <p class="sub">Como o árbitro conduz o jogo, os tipos de tiro e os gestos oficiais, em animação.</p>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">Quem arbitra</h3>Cada jogo tem <b>um ou dois árbitros</b> com a mesma autoridade. Eles contam com a ajuda de um <b>cronometrista</b> e de um <b>secretário</b> (anotador).</div>
+    <div class="card"><h3 style="margin-top:0">Como decide</h3>Viu uma infração, o árbitro <b>apita</b>, mostra logo a <b>direção da cobrança</b> e depois faz o <b>gesto</b> da infração. Algumas situações, como a bola que sai pela lateral, não precisam de apito.</div>
+    <div class="card"><h3 style="margin-top:0">Na escola</h3>Vale deixar os alunos <b>arbitrarem</b> desde cedo: eles treinam tomada de decisão, leitura do jogo e aplicação das regras.</div>
+  </div>
+
+  <h3>Os cinco tipos de tiro</h3>
+  <div class="pg-grid" id="arbTiros" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))"></div>
+  <div class="grid" style="margin-top:12px">
+    <div class="card"><b>Tiro de saída e tiro lateral</b><br>Quem cobra mantém <b>parte de um pé sempre na linha</b> até soltar a bola. O outro pé pode levantar. As adversárias ficam a <b>pelo menos 3 metros</b>.</div>
+    <div class="card"><b>Tiro livre</b><br>Cobrado <b>no local da falta</b>, normalmente sem apito. Se a falta foi entre a área (6 m) e a linha tracejada (9 m), a cobrança vai para <b>fora da linha de 9 m</b>. Defensoras a 3 metros.</div>
+    <div class="card"><b>Tiro de meta</b><br>A goleira cobra <b>de dentro da área</b>, sem apito, depois de defender ou quando a atacante entra na área com a bola.</div>
+    <div class="card"><b>Tiro de 7 metros</b><br>Quem cobra fica <b>atrás da linha de 7 m</b>. As demais jogadoras ficam <b>atrás da linha de 9 m</b>. A cobrança é feita depois de <b>um apito curto</b>.</div>
+  </div>
+
+  <h3>Gestos durante o jogo</h3>
+  <p class="sub">O número de apitos aparece em cada cartão. 🔵 = 1 apito curto.</p>
+  <div class="pg-grid" id="arbSinais" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))"></div>
+  <div class="pt-aviso" style="margin-top:12px">⚠️ <b>Aviso de jogo passivo:</b> materiais antigos falam em 6 passes. Pela regra atual da IHF, depois do aviso a equipe tem <b>no máximo 4 passes</b> para finalizar.</div>
+
+  <h3>Punições progressivas</h3>
+  <div class="pg-grid" id="arbPun" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))"></div>
+  <div class="grid" style="margin-top:12px">
+    <div class="card"><b>🟨 Advertência</b><br>Só <b>um amarelo por jogadora</b> e no máximo <b>três por equipe</b>.</div>
+    <div class="card"><b>⏱ Exclusão de 2 minutos</b><br>A equipe joga <b>com uma a menos</b> por 2 minutos. O árbitro para o tempo com <b>três apitos curtos</b>.</div>
+    <div class="card"><b>🟥 Desqualificação</b><br>A jogadora sai <b>pelo resto do jogo</b> e a equipe fica <b>2 minutos com uma a menos</b>.</div>
+    <div class="card"><b>🟦 Relatório escrito</b><br>Pode vir <b>depois do vermelho</b> e trazer consequências para as próximas competições.</div>
+  </div>
+  <div class="pt-aviso" style="margin-top:12px">Em desqualificações e exclusões, o árbitro <b>para o tempo com três apitos curtos</b>.</div>
+</section>
+
 <!-- 7 POSIÇÕES -->
 <section data-t="Posições">
   <h2>Posições dos jogadores</h2>
@@ -1689,7 +1724,7 @@ function desenha(f,p){
   f.paths[3].setAttribute("d",lim(j.H,j.lR));
   f.paths[4].setAttribute("d",lim(j.S,j.aR));
   f.cab.setAttribute("cx",j.C[0]);f.cab.setAttribute("cy",j.C[1]);
-  if(p.card){const m=posMao(j,"R");f.card.setAttribute("x",m[0]-5.5);f.card.setAttribute("y",m[1]-12);f.card.setAttribute("visibility","visible");}
+  if(p.card){const m=posMao(j,"R");f.card.setAttribute("x",m[0]-5.5);f.card.setAttribute("y",m[1]-12);f.card.setAttribute("fill",p.cardCor||"#f6d24a");f.card.setAttribute("visibility","visible");}
   else f.card.setAttribute("visibility","hidden");
   return j;
 }
@@ -2009,6 +2044,46 @@ SIN.forEach(s=>{
   sb.appendChild(d);cria(d,def);
   if(s.extra){const t=el("text",{x:s.ex[0],y:s.ex[1],"font-size":18,"text-anchor":"middle",opacity:0,style:"transition:opacity .3s"},d.querySelector("svg"));setInterval(()=>{t.setAttribute("opacity",d.querySelector(".pg-txt").textContent?1:0)},150);t.textContent=s.extra;}
 });
+/* ---------- GESTOS DOS ÁRBITROS ---------- */
+{
+const N=P({});
+const ap=n=>"🔵".repeat(n)+` ${n}× curto`;
+const gesto=(pose,extra={})=>Object.assign({frames:[{d:600,f:[N],ball:null},{d:500,f:[pose],ball:null},{d:1500,f:[pose],ball:null}]},extra);
+const osc=(a,b,extra={})=>Object.assign({frames:[{d:600,f:[N],ball:null},{d:450,f:[a],ball:null},{d:350,f:[b],ball:null},{d:350,f:[a],ball:null},{d:350,f:[b],ball:null},{d:700,f:[a],ball:null}]},extra);
+const TIROS=[
+ {nome:"Tiro de saída",desc:"Início de cada tempo e depois de cada gol",ap:"🔵 1× curto",def:gesto(P({aR:[150,15]}))},
+ {nome:"Tiro lateral",desc:"Bola saiu pela linha lateral",ap:"sem apito",def:gesto(P({aR:[100,70],aL:[-100,-70]}))},
+ {nome:"Tiro livre",desc:"Braço indica a direção da cobrança",ap:"🔵 1× curto",def:gesto(P({aR:[130,0],aL:[-40,-60]}))},
+ {nome:"Tiro de meta",desc:"Braço estendido aponta para a área",ap:"sem apito",def:gesto(P({aR:[92,-10]}))},
+ {nome:"Tiro de 7 metros",desc:"Cobrança depois de um apito curto",ap:"🔵 1× curto",def:Object.assign(gesto(P({aR:[155,0]})),{txt:"7 m"})}
+];
+const SIN=[
+ {nome:"Gol",desc:"A bola passou inteira pela linha do gol",ap:"🔵🔵 2× curto",def:gesto(P({aR:[155,0]}))},
+ {nome:"Drible irregular",desc:"Erro na regra do drible",ap:ap(1),def:osc(P({aR:[50,120],aL:[-30,-70]}),P({aR:[50,120],aL:[-45,-60]}))},
+ {nome:"Passos ou 3 segundos",desc:"Mais de 3 passos ou de 3 segundos com a bola",ap:ap(1),def:osc(P({aR:[55,95],aL:[-55,-95]}),P({aR:[65,85],aL:[-45,-105]}))},
+ {nome:"Segurar ou empurrar",desc:"Falta da defesa: pode levar a punição",ap:ap(1),def:osc(P({aR:[50,45],aL:[-50,-45]}),P({aR:[62,30],aL:[-62,-30]}))},
+ {nome:"Golpear",desc:"Bater na adversária: pode levar a punição",ap:ap(1),def:osc(P({aR:[35,100],aL:[-35,-95]}),P({aR:[35,115],aL:[-35,-95]}))},
+ {nome:"Falta de ataque",desc:"A atacante perde a posse de bola",ap:ap(1),def:gesto(P({aR:[150,75],aL:[-150,-75]}))},
+ {nome:"Distância de 3 metros",desc:"Afastar-se 3 m na cobrança",ap:ap(1),def:gesto(P({aR:[30,135],aL:[-30,-135]}))},
+ {nome:"Aviso de passivo",desc:"Braço levantado: até 4 passes para finalizar",ap:"sem apito",def:gesto(P({aR:[155,8]}))},
+ {nome:"Jogo passivo",desc:"A equipe perde a posse de bola",ap:ap(1),def:gesto(P({aR:[160,60],aL:[-160,-60]}))},
+ {nome:"Tempo técnico",desc:"3 por equipe, até 2 por tempo e 1 nos últimos 5 min",ap:"🔵🔵🔵 3× curto",def:gesto(P({aR:[150,90],aL:[-170,-10]}))},
+ {nome:"Bola na perna",desc:"Tocar a bola abaixo do joelho: perde a posse",ap:ap(1),def:gesto(P({t:20,aR:[25,-10],aL:[-15,0],lR:[30,-60],lL:[-5,0]}))}
+];
+const PUN=[
+ {nome:"Advertência",desc:"Cartão amarelo",ap:ap(1),def:gesto(P({aR:[150,-5],card:true,cardCor:"#f6d24a"}))},
+ {nome:"Exclusão de 2 minutos",desc:"Dois dedos levantados e braço apontando a jogadora",ap:"🔵🔵🔵 3× curto",def:Object.assign(gesto(P({aR:[155,0],aL:[-92,0]})),{txt:"2'"})},
+ {nome:"Desqualificação",desc:"Cartão vermelho",ap:"🔵🔵🔵 3× curto",def:gesto(P({aR:[150,-5],card:true,cardCor:"#e5484d"}))},
+ {nome:"Relatório escrito",desc:"Cartão azul, depois do vermelho",ap:"🔵🔵🔵 3× curto",def:gesto(P({aR:[150,-5],card:true,cardCor:"#2f80ed"}))}
+];
+const monta=(lista,id)=>{const box=document.getElementById(id);lista.forEach(s=>{
+  const def=Object.assign({},s.def);def.frames=def.frames.map(fr=>Object.assign({},fr,{f:fr.f.map(p=>Object.assign({card:false,cardCor:"#f6d24a"},p))}));
+  if(def.txt){def.frames=def.frames.map((fr,i)=>i?Object.assign({},fr,{txt:def.txt}):fr);def.txtCor="#f6d24a";def.txtSize=26;def.tx=128;def.ty=40;}
+  const d=document.createElement("div");d.className="pg-tile";
+  d.innerHTML=`<b>${s.nome}</b><small>${s.desc}</small><small style="color:#1d4f9a;font-weight:700;margin-top:3px">🎵 ${s.ap}</small>`;
+  box.appendChild(d);cria(d,def);});};
+monta(TIROS,"arbTiros");monta(SIN,"arbSinais");monta(PUN,"arbPun");
+}
 requestAnimationFrame(loop);
 
 })();
