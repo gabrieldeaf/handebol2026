@@ -214,7 +214,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:20px}
 .av-btns button.perigo{background:var(--verm);border-color:var(--verm)}
 .av-adv{display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0;color:var(--mut)}
 .av-tab-wrap{overflow-x:auto}
-.av-tab{min-width:760px}
+.av-tab{min-width:940px}
 .av-tab td,.av-tab th{padding:6px 8px;text-align:center}
 .av-tab td:first-child,.av-tab th:first-child{text-align:left}
 .av-at{display:flex;align-items:center;gap:8px}
@@ -263,6 +263,10 @@ header .prof{margin-top:8px;display:inline-block;background:#ffffff1a;border:1px
 .av-login-box.treme{animation:treme .4s}
 @keyframes treme{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .av-sair{background:var(--panel2);color:var(--txt);border:1px solid #2a4a6b;border-radius:10px;padding:7px 14px;cursor:pointer;font-weight:700}
+.av-dur{color:var(--mut);font-size:.85rem;margin-top:2px}
+.av-tq{font-variant-numeric:tabular-nums;color:var(--mut)}
+.av-tq.on{color:#7ee2a8}
+.av-tb{font-variant-numeric:tabular-nums;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -645,6 +649,7 @@ header .prof{margin-top:8px;display:inline-block;background:#ffffff1a;border:1px
     <div class="av-centro">
       <div class="av-gols"><span id="avGC">0</span><small>×</small><span id="avGF">0</span></div>
       <div class="av-per" id="avPer">1º tempo</div>
+      <div class="av-dur" id="avDur"></div>
       <div class="av-rel" id="avRel">00:00</div>
       <div class="av-btns">
         <button id="avIni" class="av-go">▶ Iniciar</button>
@@ -1460,6 +1465,15 @@ const J=()=>DB[atual]||(DB[atual]=novo());
 const jogo=()=>JOGOS.find(j=>j.id===atual);
 const seg=g=>Math.min(DUR,g.base+(g.ini?Math.floor((Date.now()-g.ini)/1000):0));
 const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+/* tempo de quadra por atleta */
+const abs=g=>(g.per-1)*DUR+seg(g);
+const decorrido=g=>(g.per===2?(g.t1||0):0)+seg(g);
+function prepTempo(g){if(g.ent)return;g.ent={};g.tq={};g.entradas={};E.ATL.forEach((a,i)=>{g.tq[i]=0;g.entradas[i]=0;});
+  const t=abs(g);Object.values(g.esc).forEach(i=>{g.ent[i]=t;g.entradas[i]=1;});if(g.per===2&&g.t1==null)g.t1=DUR;}
+function fecha(g){const t=abs(g);Object.values(g.esc).forEach(i=>{g.tq[i]+=Math.max(0,t-g.ent[i]);g.ent[i]=t;});}
+function reabre(g){const t=abs(g);Object.values(g.esc).forEach(i=>g.ent[i]=t);}
+const jogou=(g,i)=>{prepTempo(g);return g.tq[i]+(naQuadra(g,i)?Math.max(0,abs(g)-g.ent[i]):0);};
+const banco=(g,i)=>Math.max(0,decorrido(g)-jogou(g,i));
 const golsNos=g=>Object.values(g.st).reduce((s,x)=>s+x.gol,0);
 const placar=id=>{const g=DB[id];if(!g)return null;const j=JOGOS.find(x=>x.id===id),n=golsNos(g);return j.casa===NOS?[n,g.adv]:[g.adv,n];};
 const quando=g=>`${g.per}º T ${fmt(seg(g))}`;
@@ -1487,6 +1501,9 @@ function renderPlacar(pisca){
 }
 function relogio(){
   const g=J(),s=seg(g),r=$("avRel");
+  document.querySelectorAll("#avTab [data-tq]").forEach(e=>{const i=+e.dataset.tq;e.textContent=fmt(jogou(g,i));});
+  document.querySelectorAll("#avTab [data-tb]").forEach(e=>{e.textContent=fmt(banco(g,+e.dataset.tb));});
+  const d=$("avDur");if(d)d.textContent=`Duração do jogo: ${fmt(decorrido(g))}`+(g.per===2?` (1º T ${fmt(g.t1||0)} + 2º T ${fmt(s)})`:"");
   r.textContent=fmt(s);r.classList.toggle("corre",!!g.ini);r.classList.toggle("fim",s>=DUR);
   $("avPer").textContent=g.per===1?"1º tempo":"2º tempo";
   if(g.ini&&s>=DUR){g.base=DUR;g.ini=null;g.log.push({q:`${g.per}º T 30:00`,txt:`⏱ Fim do ${g.per}º tempo`});grava();renderLog();}
@@ -1494,15 +1511,15 @@ function relogio(){
 setInterval(relogio,500);
 $("avIni").onclick=()=>{const g=J();if(g.ini||seg(g)>=DUR)return;g.ini=Date.now();if(g.base===0)g.log.push({q:quando(g),txt:`▶ Início do ${g.per}º tempo`});grava();relogio();renderLog();};
 $("avPar").onclick=()=>{const g=J();if(!g.ini)return;g.base=seg(g);g.ini=null;grava();relogio();};
-$("avT2").onclick=()=>{const g=J();if(g.per===2)return;if(g.ini){g.base=seg(g);g.ini=null;}g.log.push({q:quando(g),txt:"⏸ Intervalo"});g.per=2;g.base=0;grava();relogio();renderLog();};
+$("avT2").onclick=()=>{const g=J();if(g.per===2)return;prepTempo(g);if(g.ini){g.base=seg(g);g.ini=null;}fecha(g);g.t1=seg(g);g.log.push({q:quando(g),txt:"⏸ Intervalo"});g.per=2;g.base=0;reabre(g);grava();relogio();renderLog();};
 let zt=0;$("avZT").onclick=e=>{if(Date.now()-zt>2500){zt=Date.now();e.target.textContent="Confirmar?";e.target.classList.add("perigo");setTimeout(()=>{e.target.textContent="↺ Zerar tempo";e.target.classList.remove("perigo");},2500);return;}
-  const g=J();g.base=0;g.ini=null;grava();relogio();e.target.textContent="↺ Zerar tempo";e.target.classList.remove("perigo");zt=0;};
+  const g=J();prepTempo(g);if(g.ini){g.base=seg(g);g.ini=null;}fecha(g);g.base=0;reabre(g);grava();relogio();e.target.textContent="↺ Zerar tempo";e.target.classList.remove("perigo");zt=0;};
 
 function renderTab(){
   const g=J();
-  let h=`<thead><tr><th>Atleta</th>${TIPOS.map(t=>`<th>${t[1]}</th>`).join("")}</tr></thead><tbody>`;
+  prepTempo(g);let h=`<thead><tr><th>Atleta</th><th>⏱ Em quadra</th><th>🪑 Banco</th>${TIPOS.map(t=>`<th>${t[1]}</th>`).join("")}</tr></thead><tbody>`;
   E.ATL.forEach((a,i)=>{const s=g.st[i],q=naQuadra(g,i);
-    h+=`<tr class="${s.vm?"verm-row":""}"><td><div class="av-at"><img src="${E.FOTOS[a.f]}" alt=""><span class="num">${a.n}</span><div>${a.nome}<small>${s.vm?"Desqualificada":q?"Em quadra":"Reserva"}${a.gk?" · Goleira":""}</small></div></div></td>`+
+    h+=`<tr class="${s.vm?"verm-row":""}"><td><div class="av-at"><img src="${E.FOTOS[a.f]}" alt=""><span class="num">${a.n}</span><div>${a.nome}<small>${s.vm?"Desqualificada":q?"Em quadra":"Reserva"}${a.gk?" · Goleira":""}</small></div></div></td><td><b class="av-tq${q?" on":""}" data-tq="${i}">${fmt(jogou(g,i))}</b></td><td><span class="av-tb" data-tb="${i}">${fmt(banco(g,i))}</span></td>`+
       TIPOS.map(([k])=>`<td><span class="av-ct"><button data-i="${i}" data-k="${k}" data-a="-">−</button><span class="${s[k]?"pos":""}">${s[k]}</span><button data-i="${i}" data-k="${k}" data-a="+">+</button></span></td>`).join("")+`</tr>`;});
   $("avTab").innerHTML=h+"</tbody>";
   $("avTab").querySelectorAll("button").forEach(b=>b.onclick=()=>{
@@ -1516,7 +1533,7 @@ function chip(i,onde,slot){const a=E.ATL[i],d=document.createElement("div");d.cl
   d.innerHTML=`<img src="${E.FOTOS[a.f]}" alt="">${a.n} · ${a.nome.split(" ")[0]}${onde==="q"?` <small style="color:var(--mut)">${slot}</small>`:""}`;
   if((onde==="q"&&sq===slot)||(onde==="b"&&sb===i))d.classList.add("sel");
   d.onclick=()=>{const g=J();if(onde==="q")sq=sq===slot?null:slot;else sb=sb===i?null:i;
-    if(sq!==null&&sb!==null){const sai=g.esc[sq];g.banco[g.banco.indexOf(sb)]=sai;g.esc[sq]=sb;
+    if(sq!==null&&sb!==null){prepTempo(g);const sai=g.esc[sq],tt=abs(g);g.tq[sai]+=Math.max(0,tt-g.ent[sai]);g.banco[g.banco.indexOf(sb)]=sai;g.esc[sq]=sb;g.ent[sb]=tt;g.entradas[sb]=(g.entradas[sb]||0)+1;
       g.log.push({q:quando(g),txt:`🔄 Substituição: entra ${E.ATL[sb].n} ${E.ATL[sb].nome}, sai ${E.ATL[sai].n} ${E.ATL[sai].nome}`});
       $("avSubMsg").innerHTML=`🔄 Entra <b>${E.ATL[sb].nome}</b>, sai <b>${E.ATL[sai].nome}</b> (${quando(g)})`;$("avSubMsg").classList.add("ok");
       const ent=sb;sq=sb=null;grava();renderTab();renderLog();renderQuadra(ent);fxTexto("🔄",QPOS[Object.keys(g.esc).find(s=>g.esc[s]===ent)][0],QPOS[Object.keys(g.esc).find(s=>g.esc[s]===ent)][1]-24,"#fff",16);}
@@ -1536,8 +1553,8 @@ let zz=0;$("avZerar").onclick=e=>{if(Date.now()-zz>2500){zz=Date.now();e.target.
 $("avPDF").onclick=()=>{
   const j=jogo(),g=J(),p=placar(atual)||[0,0];
   const tot={gol:0,falta:0,am:0,vm:0,az:0};
-  const linhas=E.ATL.map((a,i)=>{const s=g.st[i];for(const k in tot)tot[k]+=s[k];
-    return`<tr><td><img src="${E.FOTOS[a.f]}"> <b>${a.n}</b> ${a.nome}${a.gk?" (goleira)":""}</td><td>${s.gol}</td><td>${s.falta}</td><td>${s.am}</td><td>${s.vm}</td><td>${s.az}</td></tr>`;}).join("");
+  prepTempo(g);const linhas=E.ATL.map((a,i)=>{const s=g.st[i];for(const k in tot)tot[k]+=s[k];
+    return`<tr><td><img src="${E.FOTOS[a.f]}"> <b>${a.n}</b> ${a.nome}${a.gk?" (goleira)":""}</td><td>${fmt(jogou(g,i))}</td><td>${fmt(banco(g,i))}</td><td>${g.entradas[i]||0}</td><td>${s.gol}</td><td>${s.falta}</td><td>${s.am}</td><td>${s.vm}</td><td>${s.az}</td></tr>`;}).join("");
   const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Relatório ${j.rod}</title><style>
    body{font-family:Segoe UI,Arial,sans-serif;color:#111;margin:26px}h1{margin:0 0 4px}.info{color:#555;margin-bottom:14px}
    .placar{display:flex;justify-content:center;align-items:center;gap:22px;border:3px solid #111;border-radius:12px;padding:14px;margin:12px 0 20px;font-size:22px;font-weight:800}
@@ -1546,10 +1563,11 @@ $("avPDF").onclick=()=>{
    tfoot td{font-weight:800;background:#f6f6f6}ol li{padding:3px 0}h2{font-size:18px;border-bottom:2px solid #111;padding-bottom:4px}</style></head><body>
    <h1>Relatório de jogo · Handebol de surdos</h1>
    <div class="info">${j.rod} · ${j.dia} · ${j.hora} · Relatório gerado em ${new Date().toLocaleString("pt-BR")}</div>
+   <div class="info" style="text-align:center">Duração: ${fmt(decorrido(g))}${g.per===2?` (1º tempo ${fmt(g.t1||0)} + 2º tempo ${fmt(seg(g))})`:` (1º tempo ${fmt(seg(g))})`}</div>
    <div class="placar"><span class="${j.casa===NOS?"nos":""}">${j.casa}</span><span class="n">${p[0]} × ${p[1]}</span><span class="${j.fora===NOS?"nos":""}">${j.fora}</span></div>
    <h2>Estatísticas das atletas (${NOS})</h2>
-   <table><thead><tr><th>Atleta</th><th>Gols</th><th>Faltas</th><th>Amarelo</th><th>Vermelho</th><th>Azul</th></tr></thead><tbody>${linhas}</tbody>
-   <tfoot><tr><td>Total</td><td>${tot.gol}</td><td>${tot.falta}</td><td>${tot.am}</td><td>${tot.vm}</td><td>${tot.az}</td></tr></tfoot></table>
+   <table><thead><tr><th>Atleta</th><th>Em quadra</th><th>Banco</th><th>Entradas</th><th>Gols</th><th>Faltas</th><th>Amarelo</th><th>Vermelho</th><th>Azul</th></tr></thead><tbody>${linhas}</tbody>
+   <tfoot><tr><td>Total</td><td colspan="3">Duração do jogo: ${fmt(decorrido(g))}</td><td>${tot.gol}</td><td>${tot.falta}</td><td>${tot.am}</td><td>${tot.vm}</td><td>${tot.az}</td></tr></tfoot></table>
    <h2>Lances do jogo</h2><ol>${g.log.map(l=>`<li><b>${l.q}</b> · ${l.txt}</li>`).join("")||"<li>Nenhum lance registrado.</li>"}</ol>
    <p style="margin-top:30px">Professor: Gabriel Lélis</p><p>Assinatura: ______________________________</p></body></html>`;
   const fr=document.createElement("iframe");fr.style.cssText="position:fixed;width:0;height:0;border:0";document.body.appendChild(fr);
